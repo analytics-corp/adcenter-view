@@ -71,6 +71,7 @@ a{color:var(--accent)}
 .nav .grp .chev{font-size:11px;color:var(--muted);transition:transform .15s;flex:none}
 .nav .grp[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .nav .grp.hot{color:var(--accent)}
+.nav .grp.cur{background:var(--accent-wash);box-shadow:inset 3px 0 0 var(--accent)}
 .nav .sub{display:none;background:var(--surface-2);padding:4px 0;border-bottom:1px solid var(--line-2)}
 .nav .sub.open{display:block}
 .nav button.item{display:block;position:relative;width:100%;text-align:left;background:none;border:0;padding:8px 14px 8px 30px;color:var(--nav-ink);font-size:13px;line-height:1.45}
@@ -78,14 +79,11 @@ a{color:var(--accent)}
 .nav button.item:hover{background:var(--accent-wash);color:var(--accent)}
 .nav button.item[aria-current="page"]{background:var(--accent);color:#fff;font-weight:700}
 .nav button.item[aria-current="page"]::before{color:#fff}
-.nav button.item.top1{padding-left:16px;font-weight:600;border-bottom:1px solid var(--line-2);padding-top:12px;padding-bottom:12px}
 .nav button.item[aria-current="page"] .dot{background:#fff}
-.nav button.item.top1::before{content:none}
 .nav button.item.dim{color:var(--muted)}
 .nav .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#e23b6b}
 .main{min-width:0;display:flex;flex-direction:column}
 .tabs{display:flex;align-items:center;gap:0;background:var(--surface-3);border-bottom:1px solid var(--line);padding:0 6px;height:38px;overflow:auto;position:sticky;top:52px;z-index:15}
-.tabs .home{padding:0 10px;border:0;background:none;font-size:15px}
 .tabs .tab{display:flex;align-items:center;gap:6px;padding:0 10px;height:38px;border:0;border-right:1px solid var(--line);background:none;color:var(--ink-2);font-size:12.5px;white-space:nowrap}
 .tabs .tab .star{color:var(--muted);font-size:12px}
 .tabs .tab.on{background:var(--surface);color:var(--accent);font-weight:700;border-bottom:2px solid var(--accent)}
@@ -155,6 +153,24 @@ input.inp.date{width:124px}
 .kpi .v small{font-size:11px;color:var(--muted);font-weight:500;margin-left:2px}
 .kpi .d{font-size:12px;margin-top:2px}
 .kpi.sep{border-top:1px solid var(--line-2)}
+.daily{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;gap:12px}
+.daily>.panel{display:flex;flex-direction:column}
+.daily>.panel>.pb{flex:1;display:flex;flex-direction:column;min-height:0}
+.daily .top7panel{grid-column:3;grid-row:1/3}
+.daily .kpiwrap{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.daily .dist{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;margin:6px 0}
+.daily .dist .ddist{margin:0}
+.daily .plist,.daily .kwlist,.daily .top7{flex:1;display:flex;flex-direction:column}
+.daily .plist li,.daily .kwlist li,.daily .top7 li{flex:1}
+.daily .plist li{min-height:48px;padding:6px}
+.daily .plist li .thumb{width:36px;height:36px;font-size:12px}
+.kwlist{list-style:none;margin:0;padding:0}
+.kwlist li{display:grid;grid-template-columns:36px minmax(0,1fr) 110px;align-items:center;min-height:40px;padding:6px 0;border-bottom:1px solid var(--line-2);font-size:12.5px}
+.kwlist li .no{text-align:center;color:var(--ink-2)}
+.kwlist li .rk{text-align:center;font-weight:600}
+.daily .top7 li{align-items:center;min-height:72px}
+@media (max-width:1280px){.daily{grid-template-columns:repeat(2,minmax(0,1fr))}.daily .top7panel{grid-column:1/3;grid-row:auto}}
+@media (max-width:900px){.daily{grid-template-columns:1fr}.daily .top7panel{grid-column:auto}}
 .summary{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;text-align:center;font-size:14px;margin-bottom:12px;line-height:1.9}
 .summary .big{font-size:17px;font-weight:800}
 .trend4{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 230px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
@@ -200,32 +216,12 @@ table.t .cbar{display:inline-block;height:14px;background:var(--bar);vertical-al
 .top7 .nm{font-weight:700;font-size:13px}
 .wc{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;min-height:220px;padding:10px;line-height:1.2}
 .wc span{font-weight:700;white-space:nowrap}
-.cards5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-@media (max-width:1280px){.cards5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
 .card h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15px;font-weight:800}
-.card h3 .ic{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
 .card h3 small{font-size:10.5px;color:var(--muted);font-weight:500}
-.card h3 .rf{margin-left:auto;border:1px solid var(--line);background:none;border-radius:50%;width:24px;height:24px;color:var(--muted);font-size:12px}
-.card .row{display:flex;justify-content:space-between;align-items:center;padding:6px 2px;font-size:13px;color:var(--ink-2)}
-.card .row .v{font-weight:800;color:var(--ink);font-size:15px}
-.card .row .v small{font-size:11px;color:var(--muted);font-weight:500;margin-left:2px}
-.card .row.sub{padding-left:14px;color:var(--muted)}
-.card .row button{background:none;border:0;padding:0;font:inherit;color:inherit;display:flex;justify-content:space-between;width:100%}
-.banner{background:linear-gradient(90deg,#6a3fd1,#9a63f0 60%,#6a3fd1);color:#fff;border-radius:8px;padding:16px 22px;font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px;position:relative}
-.banner .em{border:2px solid #fff;border-radius:999px;padding:2px 14px}
-.banner .go{position:absolute;right:16px;font-size:12px;font-weight:500;opacity:.9}
 .notice-tabs{display:flex;gap:2px;margin-bottom:8px}
 .notice-tabs button{flex:1;border:0;background:var(--accent-soft);color:#fff;padding:5px;font-size:12px;border-radius:4px 4px 0 0}
 .notice-tabs button[aria-pressed="true"]{background:var(--accent);font-weight:700}
-.nlist{list-style:none;margin:0;padding:0}
-.nlist li{display:flex;justify-content:space-between;gap:10px;padding:6px 2px;font-size:12.5px;border-bottom:1px dashed var(--line-2)}
-.nlist li span:last-child{color:var(--muted);white-space:nowrap}
-.quick{display:flex;align-items:center;gap:20px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 22px;margin-top:12px}
-.quick .tel{font-size:22px;font-weight:800}
-.quick .qb{margin-left:auto;display:flex;gap:28px}
-.quick .qb button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--ink-2)}
-.quick .qb button i{width:40px;height:40px;border-radius:50%;border:2px solid var(--accent-soft);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:var(--accent)}
 .detail{display:grid;grid-template-columns:110px minmax(0,1fr);row-gap:10px;column-gap:10px;font-size:12.5px;align-items:center}
 .detail .k{color:var(--ink-2);font-weight:600}
 .detail .f{background:var(--surface-3);border-radius:4px;padding:6px 8px;min-height:30px}
@@ -298,9 +294,8 @@ tr.cmp td{background:rgba(64,170,230,.14)}
 </header>
 <div class="app" id="app">
   <nav class="nav" aria-label="주요 메뉴" id="nav">
-    <button type="button" class="item top1" data-view="home">홈</button>
-    <button type="button" class="grp hot" data-grp="bi" aria-expanded="true"><span class="gl"><span class="dot"></span>비즈니스 인사이트</span><span class="chev">▼</span></button>
-    <div class="sub open" data-grp="bi">
+    <button type="button" class="grp hot" data-grp="bi" aria-expanded="false"><span class="gl"><span class="dot"></span>비즈니스 인사이트</span><span class="chev">▼</span></button>
+    <div class="sub" data-grp="bi">
       <button type="button" class="item" data-view="bi" data-bt="daily">데일리 요약</button>
       <button type="button" class="item" data-view="bi" data-bt="sales">판매 트렌드</button>
       <button type="button" class="item" data-view="bi" data-bt="inflow">유입 트렌드</button>
@@ -310,8 +305,8 @@ tr.cmp td{background:rgba(64,170,230,.14)}
     </div>
     <button type="button" class="grp" data-grp="vendor" aria-expanded="false">협력사정보<span class="chev">▼</span></button>
     <div class="sub" data-grp="vendor"><button type="button" class="item dim" data-view="scope" data-scope="vendor">협력사 기본정보 · 담당자관리</button></div>
-    <button type="button" class="grp hot" data-grp="contract" aria-expanded="true">전자계약<span class="chev">▼</span></button>
-    <div class="sub open" data-grp="contract">
+    <button type="button" class="grp hot" data-grp="contract" aria-expanded="false">전자계약<span class="chev">▼</span></button>
+    <div class="sub" data-grp="contract">
       <button type="button" class="item" data-view="econtract">전자계약관리</button>
       <button type="button" class="item" data-view="promo">프로모션 개별계약서 관리</button>
       <button type="button" class="item" data-view="adfee">Hmall 광고비</button>
@@ -334,8 +329,8 @@ tr.cmp td{background:rgba(64,170,230,.14)}
       <button type="button" class="item dim" data-view="scope" data-scope="cs">고객서비스(SR · 상품 Q&amp;A)</button>
       <button type="button" class="item dim" data-view="scope" data-scope="settle">정산관리</button>
     </div>
-    <button type="button" class="grp hot" data-grp="stat" aria-expanded="true">통계<span class="chev">▼</span></button>
-    <div class="sub open" data-grp="stat">
+    <button type="button" class="grp hot" data-grp="stat" aria-expanded="false">통계<span class="chev">▼</span></button>
+    <div class="sub" data-grp="stat">
       <button type="button" class="item" data-view="orders">주문현황</button>
       <button type="button" class="item" data-view="sr">SR분석현황</button>
       <button type="button" class="item" data-view="best">인기상품분석현황</button>
@@ -353,25 +348,6 @@ tr.cmp td{background:rgba(64,170,230,.14)}
   <div class="main">
     <div class="tabs" id="tabBar"></div>
     <div class="content">
-
-      <!-- 홈 -->
-      <section class="view" id="view-home">
-        <div class="banner">상품 광고 첫 집행 협력사 대상, 광고비 <span class="em">30만원</span> 전액 지원합니다. <span class="go">광고센터 바로가기 ›</span></div>
-        <p class="note"><span class="i">!</span>대시보드를 통해 판매자님의 처리가 필요한 정보를 알려드립니다. 자세한 내용은 각 화면에서 확인해 주세요.</p>
-        <div class="cards5" id="homeCards"></div>
-        <div class="grid g3" style="margin-top:12px">
-          <div class="panel"><div class="ph lite">고객문의 미답변 <small class="muted" style="font-weight:500">(기준 : 3개월)</small><button type="button" class="more accent" data-go="scope" data-scope="cs">더보기 ›</button></div><div class="pb" id="homeSr"></div></div>
-          <div class="panel"><div class="ph lite">상품문의 미답변 <small class="muted" style="font-weight:500">(기준 : 3개월)</small><button type="button" class="more accent" data-go="scope" data-scope="cs">더보기 ›</button></div><div class="pb" id="homeQna"></div></div>
-          <div class="panel"><div class="ph lite">공지사항<button type="button" class="more accent" data-go="scope" data-scope="cs">더보기 ›</button></div><div class="pb"><div class="notice-tabs" id="noticeTabs"></div><ul class="nlist" id="noticeList"></ul></div></div>
-        </div>
-        <div class="grid g3" style="margin-top:12px">
-          <div class="panel"><div class="ph lite">BEST TOP 5 상품 <small class="muted" style="font-weight:500">(기준 : 7일)</small></div><div class="pb"><div class="notice-tabs" id="bestTabs"></div><ul class="plist" id="homeBest"></ul></div></div>
-          <div class="panel"><div class="ph lite">매출현황 <small class="muted" style="font-weight:500">(기준 : 최근 10일)</small></div><div class="pb" id="homeSales"></div></div>
-          <div class="panel"><div class="ph lite">서비스 평가 <small class="muted" style="font-weight:500" id="evalPeriod"></small><button type="button" class="more accent" data-go="scope" data-scope="quality">더보기 ›</button></div><div class="pb" id="homeEval"></div></div>
-        </div>
-        <div class="quick"><div>🎧</div><div><div class="small b">시스템 고객센터</div><div class="tel" id="quickTel"></div><div class="small muted">오전 09시~12시, 오후 13시~18시 (주말, 공휴일 제외)</div></div>
-          <div class="qb" id="quickBtns"></div></div>
-      </section>
 
       <!-- 인사이트 -->
       <section class="view" id="view-bi" hidden>
@@ -480,7 +456,7 @@ tr.cmp td{background:rgba(64,170,230,.14)}
 <script>
 'use strict';
 (function(){
-const APP={name:'Hmall 비즈니스 인사이트',tag:'협력사 파트너 시스템(partners_center)',version:'v1.3',build:'2026-10-30'};
+const APP={name:'Hmall 비즈니스 인사이트',tag:'협력사 파트너 시스템(partners_center)',version:'v1.4',build:'2026-10-30'};
 const META={baseDate:'2026-10-29',dataKind:'가상 데이터',mock:true,source:'파트너스 센터 전용 생성부(시드 20261030)',dataSha:'dbcf625042c0'};
 /* ---------- 가상 데이터 생성 (시드 고정) ---------- */
 /* 파트너스 센터 예시 전용 생성부. 시드 20261030. 광고 성과 센터·통합 광고센터의 생성부와는 별개(협력사 판매 데이터라 같은 수치일 필요가 없음).
@@ -679,8 +655,8 @@ const RET_REASONS={};{const R3=rng(20261031);const norm=a=>{const t=a.reduce((s,
   PRODUCTS.forEach(p=>{RET_REASONS[p.code]={cancel:norm(CANCEL_REASONS.map((_,i)=>(i===0?3:i===1?1.6:1)*(0.3+R3()))),ret:norm(RETURN_REASONS.map((_,i)=>(p.brand==='그린웰'&&i===0?0.6:i<3?2:0.8)*(0.3+R3())))};});}
 
 /* ---------- 상태 ---------- */
-const VIEWS=['home','bi','econtract','promo','adfee','adslot','orders','sr','best','ptrend','buyers','scope','guide'];
-const VIEW_TITLE={home:'홈',bi:'비즈니스 인사이트',econtract:'전자계약관리',promo:'프로모션 개별계약서 관리',adfee:'Hmall 광고비',adslot:'Hmall 광고구좌 계약관리',orders:'주문현황',sr:'SR분석현황',best:'인기상품분석현황',ptrend:'상품별실적추이',buyers:'구매고객분석',scope:'준비 중인 메뉴',guide:'지표 기준 안내'};
+const VIEWS=['bi','econtract','promo','adfee','adslot','orders','sr','best','ptrend','buyers','scope','guide'];
+const VIEW_TITLE={bi:'비즈니스 인사이트',econtract:'전자계약관리',promo:'프로모션 개별계약서 관리',adfee:'Hmall 광고비',adslot:'Hmall 광고구좌 계약관리',orders:'주문현황',sr:'SR분석현황',best:'인기상품분석현황',ptrend:'상품별실적추이',buyers:'구매고객분석',scope:'준비 중인 메뉴',guide:'지표 기준 안내'};
 const BI_TABS=[['daily','데일리 요약'],['sales','판매 트렌드'],['inflow','유입 트렌드'],['compare','비교 분석'],['ai','AI 데이터 분석'],['prospect','가망 고객']];
 const SALES_TABS=[['prod','상품 분석'],['cust','고객 분석'],['ret','취반품']];
 const INFLOW_TABS=[['channel','유입채널 분석'],['keyword','키워드 분석'],['cart','장바구니 분석']];
@@ -700,14 +676,15 @@ const SCOPE_INFO={
   api:{title:'API 관리',desc:'표준 API 키 발급, 호출 로그.'}
 };
 
-const DEFAULTS={view:'home',bt:'daily',st:'prod',it:'channel',date:BASE_DATE,period:'2026-10-02~2026-10-29',cmp:'2026-09-04~2026-10-01',cm:'prev',pa:-1,fa:-1,brand:'',net:true,pmode:'d',
+const DEFAULTS={view:'bi',bt:'daily',st:'prod',it:'channel',date:BASE_DATE,period:'2026-10-02~2026-10-29',cmp:'2026-09-04~2026-10-01',cm:'prev',pa:-1,fa:-1,brand:'',net:true,pmode:'d',
   navOff:false,bsel:'',age:-1,otype:'all',kwExt:true,kwIn:true,kwTop:10,cat1:'07:생활/건강',cat2:'0701:주방용품',ai:'',pbrand:'루미홈',
   ecMd:'',ecCh:'',ecSt:'',ecSel:'',afSt:'',afSel:'',asSel:'',
   odMode:'day',op:'2026-09-29~2026-10-29',srMode:'week',sp:'2026-10-23~2026-10-29',srType:'',srCode:'',
   bp:'2026-09~2026-10',bu:'qty',tp:'2026-05~2026-10',tc:'',tu:'qty',yp:'2026-08-29~2026-09-29',yc:'',
-  scope:'vendor',ntab:'전체',btab:'amt',tip:'',cmpCat:'생활/건강',cmpCat2:'',cmpCh:'',cmpAge:'',cmpPrice:'',cb:'',pcat:-1,prSt:'',prSel:'',prp:'2026-09-15~2026-10-29',modal:''};
+  scope:'vendor',tip:'',cmpCat:'생활/건강',cmpCat2:'',cmpCh:'',cmpAge:'',cmpPrice:'',cb:'',pcat:-1,prSt:'',prSel:'',prp:'2026-09-15~2026-10-29',modal:''};
 DEFAULTS.tc=PRODUCTS[0].code; DEFAULTS.yc=PRODUCTS[0].code; DEFAULTS.ai=PRODUCTS[0].code;
-const state=Object.assign({},DEFAULTS,{tabs:['home'],open:{bi:true,contract:true,stat:true}});
+/* 왼쪽 메뉴 그룹은 처음에 전부 접힌다(2026-10-30 Master). 열린 화면 탭은 비즈니스 인사이트가 고정 첫 탭 */
+const state=Object.assign({},DEFAULTS,{tabs:['bi'],open:{}});
 let lastToast='',lastDownload=null;
 
 /* ---------- 기간 ---------- */
@@ -936,26 +913,8 @@ const TIPS={
 };
 
 function tipBtn(key){const t=TIPS[key]||TIPS.gen;return `<span class="tip"><button type="button" class="btn pill" data-tip="${key}">분석 TIP</button>${state.tip===key?`<div class="tipbox"><h4>${esc(t.t)}</h4><div>${esc(t.h)}</div><div class="b" style="margin-top:6px">활용 방법</div><ul>${t.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}</span>`;}
-const panel=(title,body,tip,extra)=>`<div class="panel"><div class="ph">${esc(title)}${tip?tipBtn(tip):(extra||'')}</div><div class="pb">${body}</div></div>`;
+const panel=(title,body,tip,extra,cls)=>`<div class="panel${cls?' '+cls:''}"><div class="ph">${esc(title)}${tip?tipBtn(tip):(extra||'')}</div><div class="pb">${body}</div></div>`;
 const emptyBox=msg=>`<div class="empty"><span class="i">!</span>${esc(msg||'데이터가 존재하지 않습니다.')}</div>`;
-
-/* ---------- 홈 ---------- */
-function homeCardsHTML(){const lm=agg(rowsFor(lastDays(31)));const icons={approve:'✔',sale:'🏷',ship:'🚚',ret:'↩',sign:'✍',extra:'📦'};
-  const card=(k,c)=>`<div class="card"><h3><span class="ic">${icons[k]}</span>${esc(c.title)} ${c.base?`<small>(${esc(c.base)})</small>`:''}<button type="button" class="rf" title="새로고침" data-rf="${k}">↻</button></h3>${c.rows.map(([l,v])=>{const val=v===null?(l==='배송완료'?lm.netQ:lm.retQ):v;const sub=l.startsWith('└');return `<div class="row${sub?' sub':''}"><button type="button" data-go="scope" data-scope="${k==='sign'?'contract':k==='extra'?'extra':k==='ship'||k==='ret'?'ship':'product'}"><span>${esc(sub?l.slice(2):l)}</span><span class="v">${esc(String(val))}<small>건</small></span></button></div>`;}).join('')}</div>`;
-  const keys=['approve','sale','ship','ret'];return keys.map(k=>card(k,HOME_STATUS[k])).join('')+`<div style="display:grid;gap:12px">${card('sign',HOME_STATUS.sign)}${card('extra',HOME_STATUS.extra)}</div>`;}
-function renderHome(){const E=id=>document.getElementById(id);E('homeCards').innerHTML=homeCardsHTML();
-  E('homeSr').innerHTML=emptyBox('미답변 된 문의가 없습니다.');E('homeQna').innerHTML=emptyBox('미답변 된 문의가 없습니다.');
-  E('noticeTabs').innerHTML=['전체','일반','품질'].map(t=>`<button type="button" data-ntab="${t}" aria-pressed="${state.ntab===t}">${t}</button>`).join('');
-  E('noticeList').innerHTML=NOTICES.filter(n=>state.ntab==='전체'||n.type===state.ntab).slice(0,4).map(n=>`<li><span>${esc(n.title)}</span><span>${n.date}</span></li>`).join('')||'<li class="muted">공지가 없습니다.</li>';
-  E('bestTabs').innerHTML=[['amt','주문금액'],['qty','주문수량']].map(([k,l])=>`<button type="button" data-btab="${k}" aria-pressed="${state.btab===k}">${l}</button>`).join('');
-  const best=byProduct(rowsFor(lastDays(7))).sort((a,b)=>state.btab==='amt'?b.a.amt-a.a.amt:b.a.q-a.a.q).slice(0,5);
-  E('homeBest').innerHTML=best.map((x,i)=>`<li><span class="rank r">${i+1}</span><span>${x.p.code} / ${esc(short(x.p.name,30))}</span><span class="cnt" style="color:var(--ink-2)">${state.btab==='amt'?fmt.n(x.a.amt)+'원':fmt.n(x.a.q)+'개'}</span></li>`).join('')||'<li class="muted">최근 7일 주문이 없습니다.</li>';
-  const d10=byDate(rowsFor(lastDays(10)),lastDays(10));
-  E('homeSales').innerHTML=comboSVG({w:520,h:230,labels:d10.map(x=>(Number(x.date.slice(5,7)))+'월 '+Number(x.date.slice(8))+'일'),bars:[{vals:d10.map(x=>x.a.amt),color:'var(--teal)',label:'총매출'}],lines:[{vals:d10.map(x=>x.a.netAmt),color:'var(--accent)',label:'순매출'}],every:1,rotate:true})+legendHTML([{label:'순매출',color:'var(--accent)',line:true},{label:'총매출',color:'var(--teal)'}]);
-  E('evalPeriod').textContent='매월 6일 업데이트 (평가기간 '+SERVICE_EVAL.period+')';
-  E('homeEval').innerHTML=SERVICE_EVAL.rows.map(([k,v])=>`<div class="row" style="display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px dashed var(--line-2)"><span>${k}</span><span class="b">${v}</span></div>`).join('');
-  E('quickTel').textContent=VENDOR.tel;
-  E('quickBtns').innerHTML=[['공지사항','📢','cs'],['자주 묻는 질문','?','cs'],['업무요청','QA','cs'],['온(ON)큐베이팅','ON','store'],['표준 API','API','api']].map(([l,i,sc])=>`<button type="button" data-go="scope" data-scope="${sc}"><i>${i}</i>${l}</button>`).join('');}
 
 /* ---------- 비즈니스 인사이트 ---------- */
 function brandSel(id){return `<select class="sel" data-f="brand" aria-label="브랜드명(코드)"><option value="">전체 선택</option>${BRANDS.map(b=>`<option value="${b.name}"${state.brand===b.name?' selected':''}>${b.name} (${b.code})</option>`).join('')}</select>`;}
@@ -983,23 +942,23 @@ function biDaily(){const r={from:state.date,to:state.date,days:1};const rows=row
   const q=pickQ(a,state.net),amt=pickAmt(a,state.net),pq=pickQ(b,state.net),pamt=pickAmt(b,state.net);const top=byProduct(rows).sort((x,y)=>pickAmt(y.a,state.net)-pickAmt(x.a,state.net));
   const K=(k,v,unit,d,dec)=>`<div><div class="k">${k}</div><div class="v">${v}<small>${unit}</small></div><div class="d ${fmt.cls(d)}">${fmt.sign(d,dec)}</div></div>`;
   const sum=`<div class="summary"><span class="big">${fmt.dk(state.date)}</span>의 주문금액은 <span class="big accent">${fmt.n(amt)}</span> 원으로 <span class="big accent">${fmt.n(q)}</span> 개의 상품을 주문하였습니다.<br>신규 주문 고객은 <span class="big">${fmt.n(a.newc)}</span> 명으로 <span class="big">${fmt.pct0(div(a.newc,a.cust))}</span> 수준이며, 가장 많이 팔린 상품은 <span class="big">${top[0]?esc(top[0].p.name):'(주문 없음)'}</span> 이었습니다.</div>`;
-  const kpi=`<div class="kpi">${K('금액',fmt.baek(amt),'백만',(amt-pamt)/1e6,1)}${K('고객수',fmt.n(a.cust),'',a.cust-b.cust)}${K('객단가',fmt.man(a.perCust),'만원',(a.perCust-b.perCust)/1e4,1)}${K('모바일',Math.round(a.mobile*100),'%',Math.round((a.mobile-b.mobile)*100))}</div><div class="kpi sep">${K('건수',fmt.n(a.cust),'',a.cust-b.cust)}${K('수량',fmt.n(q),'',q-pq)}${K('상품 SKU',fmt.n(a.sku),'',a.sku-b.sku)}${K('취반품율',fmt.n1(a.retRate*100),'%',(a.retRate-b.retRate)*100,1)}</div>`;
+  const kpi=`<div class="kpiwrap"><div class="kpi">${K('금액',fmt.baek(amt),'백만',(amt-pamt)/1e6,1)}${K('고객수',fmt.n(a.cust),'',a.cust-b.cust)}${K('객단가',fmt.man(a.perCust),'만원',(a.perCust-b.perCust)/1e4,1)}${K('모바일',Math.round(a.mobile*100),'%',Math.round((a.mobile-b.mobile)*100))}</div><div class="kpi sep">${K('건수',fmt.n(a.cust),'',a.cust-b.cust)}${K('수량',fmt.n(q),'',q-pq)}${K('상품 SKU',fmt.n(a.sku),'',a.sku-b.sku)}${K('취반품율',fmt.n1(a.retRate*100),'%',(a.retRate-b.retRate)*100,1)}</div></div>`;
   const unkAll=Math.round(a.cust*0.04);const sp=ageSplit(a);
   const gRows=AGES.map((ag,i)=>{const u=Math.round(a.ages[i]*div(unkAll,a.cust)),m=Math.round(a.ages[i]*div(a.male,a.cust));return {ag,u,m,f:Math.max(0,a.ages[i]-u-m),n:sp.newc[i],r:sp.rep[i],t:a.ages[i]};});
   const mx=Math.max(1,...gRows.map(x=>x.t));
   const seg=(v,c,lab,ag,t)=>v?`<i style="width:${(v/mx*100).toFixed(1)}%;background:${c}" title="${ag} · ${lab}: ${v}명 (${fmt.pct0(div(v,t))})"></i>`:'';
   const gender=`<div style="display:grid;grid-template-columns:1fr 64px 1fr;gap:6px"><div class="notice-tabs" style="margin:0"><button type="button" aria-pressed="true" style="cursor:default">성별 분포</button></div><span></span><div class="notice-tabs" style="margin:0"><button type="button" aria-pressed="true" style="cursor:default">첫주문/재주문 분포</button></div></div>`+
-    gRows.map(x=>`<div class="ddist"><div class="l"><div class="sbar" style="width:100%;justify-content:flex-end">${seg(x.u,'var(--gray)','미상',x.ag,x.t)}${seg(x.f,'var(--pink)','여성',x.ag,x.t)}${seg(x.m,'var(--blue)','남성',x.ag,x.t)}</div></div><div class="c">${x.ag}</div><div><div class="sbar">${seg(x.n,'var(--green)','첫주문',x.ag,x.t)}${seg(x.r,'var(--cmp-2)','재주문',x.ag,x.t)}</div></div></div>`).join('')+
+    `<div class="dist">`+gRows.map(x=>`<div class="ddist"><div class="l"><div class="sbar" style="width:100%;justify-content:flex-end">${seg(x.u,'var(--gray)','미상',x.ag,x.t)}${seg(x.f,'var(--pink)','여성',x.ag,x.t)}${seg(x.m,'var(--blue)','남성',x.ag,x.t)}</div></div><div class="c">${x.ag}</div><div><div class="sbar">${seg(x.n,'var(--green)','첫주문',x.ag,x.t)}${seg(x.r,'var(--cmp-2)','재주문',x.ag,x.t)}</div></div></div>`).join('')+`</div>`+
     legendHTML([{label:'여성',color:'var(--pink)'},{label:'남성',color:'var(--blue)'},{label:'미상',color:'var(--gray)'},{label:'첫주문',color:'var(--green)'},{label:'재주문',color:'var(--cmp-2)'}]);
   const top7=`<ul class="top7">${top.slice(0,7).map((x,i)=>`<li><span class="rank r">${i+1}</span>${thumb(x.p,true)}<div><div class="nm">${esc(x.p.name)}</div><div class="meta">상품수량 : ${fmt.n(pickQ(x.a,state.net))}개<br>상품단가 : ${fmt.n(x.a.unit)}<br>주문금액 : ${fmt.n(pickAmt(x.a,state.net))}<br>주문고객수 : ${fmt.n(x.a.cust)}명</div></div></li>`).join('')||'<li class="muted">주문이 없습니다.</li>'}</ul>`;
-  const vis=PRODUCTS.filter(p=>!state.brand||p.brand===state.brand).map(p=>{const x=rows.find(r=>r.code===p.code);return {p,v:(x?x.visits:0)+VISIT_FLOOR[p.code]};}).sort((x,y)=>y.v-x.v).slice(0,5);
-  const inflow=`<div class="notice-tabs"><button type="button" aria-pressed="true" style="cursor:default">유입 상위 상품</button></div><ul class="plist">${vis.map((x,i)=>`<li><span class="rank${i===0?' r':''}">${i+1}</span>${i===0?thumb(x.p):''}<span>${esc(short(x.p.name,34))}</span><span class="cnt">${fmt.n(x.v)}회 유입</span></li>`).join('')}</ul>`;
+  const vis=PRODUCTS.filter(p=>!state.brand||p.brand===state.brand).map(p=>{const x=rows.find(r=>r.code===p.code);return {p,v:(x?x.visits:0)+VISIT_FLOOR[p.code]};}).sort((x,y)=>y.v-x.v).slice(0,8);  /* 검색 8행과 같은 행 수로 맞춘다(v1.4) */
+  const inflow=`<div class="notice-tabs"><button type="button" aria-pressed="true" style="cursor:default">유입 상위 상품</button></div><ul class="plist">${vis.map((x,i)=>`<li><span class="rank${i===0?' r':''}">${i+1}</span>${thumb(x.p)}<span>${esc(short(x.p.name,34))}</span><span class="cnt">${fmt.n(x.v)}회 유입</span></li>`).join('')}</ul>`;
   const kw=keywordRank(r,state.brand,true,true).slice(0,8),kwp=keywordRank(pr,state.brand,true,true);
-  const search=`<div style="display:grid;grid-template-columns:1fr 110px;gap:6px"><div class="notice-tabs" style="margin:0"><button type="button" aria-pressed="true" style="cursor:default">인기 검색어</button></div><div class="notice-tabs" style="margin:0"><button type="button" aria-pressed="true" style="cursor:default">전일 대비 랭킹</button></div></div><table class="t"><tbody>${kw.map((k,i)=>{const pi=kwp.findIndex(x=>x.kw===k.kw);const d=pi<0?'NEW':pi-i;return `<tr><td class="c" style="width:36px">${i+1}</td><td>${esc(k.kw)}</td><td class="c" style="width:110px"><span class="${d==='NEW'?'up':d>0?'up':d<0?'down':'muted'}">${d==='NEW'?'NEW':d>0?'▲ '+d:d<0?'▼ '+(-d):'—'}</span></td></tr>`;}).join('')||'<tr><td class="muted">검색이 없습니다.</td></tr>'}</tbody></table>`;
-  return sum+`<div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)">`+
-    `<div style="display:grid;gap:12px;align-content:start">${panel('주문',kpi,null,'<button type="button" class="more" data-go="orders">바로가기 ›</button>')}${panel('유입',inflow,null,'<button type="button" class="more" data-bt="inflow">바로가기 ›</button>')}</div>`+
-    `<div style="display:grid;gap:12px;align-content:start">${panel('고객',gender,null,'<button type="button" class="more" data-go="buyers">바로가기 ›</button>')}${panel('검색',search,null,'<button type="button" class="more" data-bt="inflow" data-it="keyword">바로가기 ›</button>')}</div>`+
-    `<div>${panel('주문금액 TOP 7',top7,null,'<button type="button" class="more" data-go="best">바로가기 ›</button>')}</div></div>`;}
+  const search=`<div style="display:grid;grid-template-columns:1fr 110px;gap:6px"><div class="notice-tabs" style="margin:0"><button type="button" aria-pressed="true" style="cursor:default">인기 검색어</button></div><div class="notice-tabs" style="margin:0"><button type="button" aria-pressed="true" style="cursor:default">전일 대비 랭킹</button></div></div><ul class="kwlist">${kw.map((k,i)=>{const pi=kwp.findIndex(x=>x.kw===k.kw);const d=pi<0?'NEW':pi-i;return `<li><span class="no">${i+1}</span><span>${esc(k.kw)}</span><span class="rk ${d==='NEW'?'up':d>0?'up':d<0?'down':'muted'}">${d==='NEW'?'NEW':d>0?'▲ '+d:d<0?'▼ '+(-d):'—'}</span></li>`;}).join('')||'<li class="muted" style="display:block;padding:10px">검색이 없습니다.</li>'}</ul>`;
+  /* 격자: 1행 주문·고객, 2행 유입·검색, 오른쪽 TOP 7이 두 행에 걸친다. 같은 행은 같은 높이(.daily CSS) */
+  return sum+`<div class="daily">`+panel('주문',kpi,null,'<button type="button" class="more" data-go="orders">바로가기 ›</button>')+panel('고객',gender,null,'<button type="button" class="more" data-go="buyers">바로가기 ›</button>')+
+    panel('유입',inflow,null,'<button type="button" class="more" data-bt="inflow">바로가기 ›</button>')+panel('검색',search,null,'<button type="button" class="more" data-bt="inflow" data-it="keyword">바로가기 ›</button>')+
+    panel('주문금액 TOP 7',top7,null,'<button type="button" class="more" data-go="best">바로가기 ›</button>','top7panel')+`</div>`;}
 /* 판매 트렌드 상단 4칸 */
 /* 조회 단위(일/월)에 맞춘 시계열. 월 단위면 월별 묶음, label 은 'YY.MM' */
 function periodSeries(rows,r){if(state.pmode!=='m')return byDate(rows,r);return byMonth(rows,monthsBetween(r.from.slice(0,7)+'~'+r.to.slice(0,7))).map(x=>({date:x.month,label:x.month.slice(2).replace('-','.'),a:x.a}));}
@@ -1359,6 +1318,8 @@ function applyHash(){Object.assign(state,parseHash(location.hash));}
 function syncHash(push){const h=serialize();const url=location.href.split('#')[0]+(h?'#'+h:'');if(location.href===url)return;try{if(push)history.pushState(null,'',url);else history.replaceState(null,'',url);}catch(e){try{location.hash=h;}catch(e2){}}}
 
 /* ---------- 렌더 ---------- */
+/* 왼쪽 메뉴 그룹 ↔ 화면: 그룹이 접혀 있어도 현재 화면이 든 그룹을 표시한다 */
+const GRP_VIEWS={bi:['bi'],contract:['econtract','promo','adfee','adslot'],stat:['orders','sr','best','ptrend','buyers'],etc:['guide']};
 function openTab(v){if(!state.tabs.includes(v))state.tabs.push(v);}
 function go(v,extra){Object.assign(state,extra||{});state.view=v;state.tip='';state.modal='';openTab(v);render(true);}
 function render(push){const E=id=>document.getElementById(id);
@@ -1366,11 +1327,14 @@ function render(push){const E=id=>document.getElementById(id);
   document.querySelectorAll('.nav button[data-view]').forEach(b=>{const cur=b.dataset.view===state.view&&(b.dataset.view!=='scope'||b.dataset.scope===state.scope)&&(!b.dataset.bt||b.dataset.bt===state.bt);if(cur)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   /* 왼쪽 메뉴 숨기기: 본문을 전체 폭으로 */
   {const app=E('app'),tg=E('navToggle');if(state.navOff)app.classList.add('navoff');else app.classList.remove('navoff');tg.setAttribute('aria-expanded',String(!state.navOff));tg.setAttribute('title',state.navOff?'메뉴 보이기':'메뉴 숨기기');}
-  E('tabBar').innerHTML=`<button type="button" class="home" data-go="home" title="홈">🏠</button>`+state.tabs.filter(v=>v!=='home').map(v=>`<button type="button" class="tab${v===state.view?' on':''}" data-go="${v}"><span class="star">☆</span>${esc(VIEW_TITLE[v])}<span class="x" data-close="${v}" title="탭 닫기">✕</span></button>`).join('');
+  /* 현재 화면이 든 접힌 그룹에 표시(cur) */
+  document.querySelectorAll('.nav button.grp').forEach(g=>{if((GRP_VIEWS[g.dataset.grp]||[]).includes(state.view))g.classList.add('cur');else g.classList.remove('cur');});
+  if(!state.tabs.includes('bi'))state.tabs.unshift('bi');
+  E('tabBar').innerHTML=state.tabs.map(v=>`<button type="button" class="tab${v===state.view?' on':''}" data-go="${v}"><span class="star">☆</span>${esc(VIEW_TITLE[v])}${v==='bi'?'':`<span class="x" data-close="${v}" title="탭 닫기">✕</span>`}</button>`).join('');
   E('acct').textContent='👤 '+VENDOR.code+' | '+VENDOR.user+' ▾';
   E('menuList').innerHTML=VIEWS.filter(v=>v!=='scope').map(v=>`<option value="${esc(VIEW_TITLE[v])}">`).join('');
   document.title=VIEW_TITLE[state.view]+' · '+APP.name;
-  ({home:renderHome,bi:renderBi,econtract:renderEcontract,promo:renderPromo,adfee:renderAdfee,adslot:renderAdslot,orders:renderOrders,sr:renderSr,best:renderBest,ptrend:renderPtrend,buyers:renderBuyers,scope:renderScope,guide:renderGuide})[state.view]();
+  ({bi:renderBi,econtract:renderEcontract,promo:renderPromo,adfee:renderAdfee,adslot:renderAdslot,orders:renderOrders,sr:renderSr,best:renderBest,ptrend:renderPtrend,buyers:renderBuyers,scope:renderScope,guide:renderGuide})[state.view]();
   renderModal();syncHash(push);}
 
 /* ---------- 이벤트 ---------- */
@@ -1380,7 +1344,7 @@ on('nav','click','button.grp',b=>{const g=b.dataset.grp;state.open[g]=!state.ope
 on('nav','click','button.item',b=>{go(b.dataset.view,b.dataset.view==='scope'?{scope:b.dataset.scope}:b.dataset.bt?{bt:b.dataset.bt}:{});});
 E0('navToggle').addEventListener('click',()=>{state.navOff=!state.navOff;render();});
 /* 탭 닫기(✕)와 탭 열기는 한 리스너에서 가른다. 따로 두면 ✕ 클릭이 부모 탭 버튼의 열기까지 타고 올라가 닫은 탭이 바로 다시 열린다 */
-on('tabBar','click','[data-close],[data-go]',b=>{if(b.dataset.close!==undefined){const v=b.dataset.close;state.tabs=state.tabs.filter(x=>x!==v);if(state.view===v){state.view=state.tabs[state.tabs.length-1]||'home';}render(true);}else if(b.dataset.go)go(b.dataset.go);});
+on('tabBar','click','[data-close],[data-go]',b=>{if(b.dataset.close!==undefined){const v=b.dataset.close;state.tabs=state.tabs.filter(x=>x!==v);if(state.view===v){state.view=state.tabs[state.tabs.length-1]||'bi';}render(true);}else if(b.dataset.go)go(b.dataset.go);});
 E0('saveHtml').addEventListener('click',saveHtml);
 E0('btnMd').addEventListener('click',()=>toast('담당 MD: '+VENDOR.md.name+' ('+VENDOR.md.team+', '+VENDOR.md.code+')'));
 E0('btnManual').addEventListener('click',()=>go('guide'));
@@ -1388,10 +1352,7 @@ E0('menuSearch').addEventListener('change',e=>{const v=VIEWS.find(x=>VIEW_TITLE[
 E0('ordSearch').addEventListener('change',e=>{const v=e.target.value.trim();if(v&&!/^\d{14}$|^\d{23}$/.test(v))toast('주문번호는 14자리 또는 23자리 숫자입니다.');else if(v)go('scope',{scope:'order'});});
 /* 공통: data-go / data-scope / data-tip / 필터 */
 const goHandler=b=>{if(b.dataset.go)go(b.dataset.go,b.dataset.scope?{scope:b.dataset.scope}:{});};
-['view-home','biBody','biFilter','view-econtract','view-promo','view-adfee','view-adslot','view-orders','view-sr','view-best','view-ptrend','view-buyers','view-scope'].forEach(id=>on(id,'click','[data-go]',goHandler));
-on('view-home','click','[data-ntab]',b=>{state.ntab=b.dataset.ntab;render();});
-on('view-home','click','[data-btab]',b=>{state.btab=b.dataset.btab;render();});
-on('view-home','click','[data-rf]',()=>toast('새로고침했습니다.'));
+['biBody','biFilter','view-econtract','view-promo','view-adfee','view-adslot','view-orders','view-sr','view-best','view-ptrend','view-buyers','view-scope'].forEach(id=>on(id,'click','[data-go]',goHandler));
 on('biBody','click','[data-tip]',b=>{state.tip=state.tip===b.dataset.tip?'':b.dataset.tip;render();});
 on('biFilter','click','[data-tip]',b=>{state.tip=state.tip===b.dataset.tip?'':b.dataset.tip;render();});
 on('biBody','click','[data-cb]',b=>{state.cb=b.dataset.cb;render();});
@@ -1476,6 +1437,6 @@ window.addEventListener('hashchange',()=>{applyHash();openTab(state.view);render
 applyHash();openTab(state.view);
 render();})();
 </script>
-<!-- 공개용 게시본 v1.3 (2026-10-30) -->
+<!-- 공개용 게시본 v1.4 (2026-10-30) -->
 </body>
 </html>
