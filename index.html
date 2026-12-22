@@ -64,6 +64,9 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .section-title h2{white-space:nowrap;flex:none}
 .section-title .hint{flex:1 1 300px;min-width:0;text-align:right}
 @media (max-width:860px){.section-title .hint{flex-basis:100%;text-align:left}.hrow span.nm{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}}
+/* v2.8(CR-049): 불러오는 중·실패 안내 */
+#loadBox{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;padding:24px;background:var(--bg);color:var(--ink)}
+#loadBox[hidden],#dataNote[hidden]{display:none}
 /* v2.7(CR-048): 왼쪽 메뉴 숨기기 — 본문을 화면 전체로 */
 .app.nav-off{grid-template-columns:minmax(0,1fr)}
 .app.nav-off>.nav{display:none}
@@ -334,7 +337,7 @@ tr.tsum td.flat{font-weight:500;font-size:11.5px}
     <button type="button" data-view="shot">구좌별 현황</button>
     <button type="button" data-view="guide">기준 안내</button>
     <div class="spacer"></div>
-    <div class="foot" id="appFoot">가상 데이터 · 2026-06-30 · v2.7</div>
+    <div class="foot" id="appFoot">v2.8</div>
   </aside>
 
   <main>
@@ -354,13 +357,13 @@ tr.tsum td.flat{font-weight:500;font-size:11.5px}
     </div>
 
     <div class="filters" id="filters">
-      <label>시작일 (접수일자)<input type="date" id="fFrom" min="2025-01-01" max="2026-06-30"></label>
-      <label>종료일 (접수일자)<input type="date" id="fTo" min="2025-01-01" max="2026-06-30"></label>
+      <label>시작일 (접수일자)<input type="date" id="fFrom"></label>
+      <label>종료일 (접수일자)<input type="date" id="fTo"></label>
       <div class="presets" id="fPresets" role="group" aria-label="기간 바로 선택"></div>
       <label>비교 기간<select id="fCmp"></select></label>
-      <label id="lCFrom" hidden>비교 시작일<input type="date" id="fCFrom" min="2024-01-01" max="2026-06-30"></label>
-      <label id="lCTo" hidden>비교 종료일<input type="date" id="fCTo" min="2024-01-01" max="2026-06-30"></label>
-      <span class="cmp" id="cmpLabel">비교 기간: 2025년 6월 (전년 동월)</span>
+      <label id="lCFrom" hidden>비교 시작일<input type="date" id="fCFrom"></label>
+      <label id="lCTo" hidden>비교 종료일<input type="date" id="fCTo"></label>
+      <span class="cmp" id="cmpLabel"></span>
       <span class="break"></span>
       <label>팀<input type="text" id="fTeam" list="dlTeam" placeholder="전체 · 팀명 검색" autocomplete="off"><datalist id="dlTeam"></datalist></label>
       <label>MD<input type="text" id="fMD" list="dlMD" placeholder="전체 · 코드·팀·분류 검색" autocomplete="off"><datalist id="dlMD"></datalist></label>
@@ -369,6 +372,7 @@ tr.tsum td.flat{font-weight:500;font-size:11.5px}
       <button type="button" class="btn reset" id="fReset">초기화</button>
     </div>
 
+    <div class="note" id="dataNote" hidden></div>
     <section class="card empty" id="emptyBox" hidden>
       <h3>선택한 조건에 해당하는 광고 집행이 없습니다</h3>
       <p>팀·MD·브랜드·광고 구좌를 함께 좁히면 해당 기간에 집행 이력이 없을 수 있습니다. 필터를 초기화하거나 기간을 바꿔 보세요.</p>
@@ -451,21 +455,21 @@ tr.tsum td.flat{font-weight:500;font-size:11.5px}
           <dt>집행 광고비 <span class="tag fix">확정</span></dt><dd>구좌 단가 × 과금 단위 수. 단가는 26.08 광고상품 단가표의 구좌별 개별 단가이며 상단·중단·하단 구간과 과금 단위(일, 12시간, 1시간, 7일, 1회 발송)를 반영합니다. 7일 단위 구좌는 7일치를 일할하고, 구간 단가(예: 10/40만원)는 목업에서 최고 구간을 씁니다. 매출이 없는 노출일도 과금됩니다. 단가표에 없는 구좌는 광고비 산정에서 제외합니다.</dd>
           <dt>패키지·협의가 <span class="tag chk">확인 필요</span></dt><dd>패키지(파워·포커스·웰컴) 등으로 판매된 건의 실제 청구액은 개별 단가 합산과 다를 수 있습니다. 광고편성 계약 자료와 대조하기 전까지 집행 광고비와 ROAS는 개별 단가 기준 참고값입니다.</dd>
           <dt>ROAS <span class="tag fix">확정</span></dt><dd>전체 매출 ÷ 집행 광고비. 백분율로 표시하며 직접 매출 기준 ROAS는 표시하지 않습니다. 전년 대비 증감은 상대 증감률(▲%)과 퍼센트포인트(+%p)를 함께 보이고, 구좌 표는 퍼센트포인트만 보입니다.</dd>
-          <dt>클릭수 <span class="tag plan">계획</span></dt><dd>GA4 구좌별 실측값으로 교체 예정이며, 목업의 값은 가상입니다. 노출수와 CTR은 현재 측정하지 않아 화면에서 뺐습니다(측정이 시작되면 추가).</dd>
-          <dt>기간 선택 <span class="tag fix">확정</span></dt><dd>시작일~종료일(접수일자 기준, 2025-01-01 ~ 2026-06-30)로 고릅니다. 한 달·분기·연도를 꽉 채워 고르면 전년 동월·전월 같은 달력 단위 비교가 적용됩니다. 선택 기간에 속한 일자의 실적만 합산하며, 기간에 걸친 캠페인은 기간 안의 일자만 셉니다. 추이 차트는 62일 이하 일별, 400일 이하 주별, 그 이상 월별로 묶습니다.</dd>
+          <dt>클릭수 <span class="tag plan">계획</span></dt><dd>GA4 구좌별 실측값으로 교체 예정입니다.<span data-mock> 목업의 값은 가상입니다.</span> 노출수와 CTR은 현재 측정하지 않아 화면에서 뺐습니다(측정이 시작되면 추가).</dd>
+          <dt>기간 선택 <span class="tag fix">확정</span></dt><dd>시작일~종료일(접수일자 기준, <span data-range></span>)로 고릅니다. 한 달·분기·연도를 꽉 채워 고르면 전년 동월·전월 같은 달력 단위 비교가 적용됩니다. 선택 기간에 속한 일자의 실적만 합산하며, 기간에 걸친 캠페인은 기간 안의 일자만 셉니다. 추이 차트는 62일 이하 일별, 400일 이하 주별, 그 이상 월별로 묶습니다.</dd>
           <dt>비교 기간 <span class="tag fix">확정</span></dt><dd>기본은 전년 동기(같은 날짜를 1년 전으로 옮긴 기간. 한 달을 꽉 채워 고르면 전년 동월). 직전 기간(월·분기·꽉 찬 연도는 전월·전분기·전년, 그 밖에는 같은 길이의 바로 앞 기간)이나 임의의 시작일~종료일로 바꿀 수 있습니다. 신장률 = (선택 기간 − 비교 기간) ÷ 비교 기간. 추이 차트의 비교선은 기간 시작일부터 같은 순서의 일차(또는 주·월)끼리 맞춥니다.</dd>
-          <dt>합계 보는 법 <span class="tag plan">계획</span></dt><dd>같은 상품이 여러 구좌에 동시에 노출되면 구좌별 전체 매출은 각각 독립적으로 집계되므로, 구좌별 값을 더한 금액과 상단 합계는 다를 수 있습니다. 상단 합계는 매장ID·판매상품코드·접수일자 기준으로 중복을 제거한 값으로 표시할 예정입니다. 목업은 중복이 없는 가상 데이터를 그대로 합산합니다.</dd>
+          <dt>합계 보는 법 <span class="tag plan">계획</span></dt><dd>같은 상품이 여러 구좌에 동시에 노출되면 구좌별 전체 매출은 각각 독립적으로 집계되므로, 구좌별 값을 더한 금액과 상단 합계는 다를 수 있습니다. 상단 합계는 매장ID·판매상품코드·접수일자 기준으로 중복을 제거한 값으로 표시할 예정입니다.<span data-mock> 목업은 중복이 없는 가상 데이터를 그대로 합산합니다.</span></dd>
           <dt>날짜 기준 <span class="tag fix">확정</span></dt><dd>추출은 접수일자, 배너 귀속은 주문일자 ≥ 전시시작일 하한 가드를 적용합니다. 취소·반품은 접수된 날에 반영합니다. 전시 시작 이전에 주문된 건의 취소·반품은 전체 매출에서 제외하고, 전시 시작 이후 주문의 취소·반품은 정상 판매 사이클로 보아 반영하므로 반품이 많은 배너는 전체 매출이 낮거나 일부 마이너스로 보일 수 있습니다.</dd>
           <dt>광고 배너 범위 <span class="tag fix">확정</span></dt><dd>광고여부가 "Y/AD"인 배너만 포함합니다.</dd>
           <dt>지표 함께 보기</dt><dd>광고 요약에서 고른 지표 최대 4개(전체 매출·직접 매출·집행 광고비·ROAS·클릭수·직접 기여율·클릭당 비용, 기본은 전체 매출·집행 광고비·ROAS·클릭수)를 선택 기간 평균 = 100인 지수로 바꿔 한 그래프에 겹칩니다. 칸마다 (미선택)을 고르면 그 선이 빠져 그래프가 간단해집니다. 선은 색과 모양(실선·긴 점선·점선·일점쇄선)으로 구분합니다. 금액·건수는 구간 평균, 비율(ROAS·직접 기여율·클릭당 비용)은 기간 전체 값이 100입니다. 단위가 다른 지표가 함께 오르내리는지 보기 위한 것이며, 실제 값은 점에 마우스를 올리거나 '표로 보기'로 봅니다. 구간은 추이 차트와 같이 62일 이하 일별, 400일 이하 주별, 그 이상 월별입니다.</dd>
           <dt>광고비 집중 구좌</dt><dd>선택 기간 집행 광고비 상위 5개 광고 구좌(필터의 구좌 묶음 단위)의 광고비 비중과 전체 매출 비중, ROAS를 보입니다. ROAS 아래 값은 전체 ROAS 대비 퍼센트포인트 차이입니다. 광고비 비중이 매출 비중보다 크면 평균보다 효율이 낮은 구좌입니다. 실데이터에서는 구좌 간 전체 매출 중복을 제거하기 전이라 매출 비중의 합이 100%와 다를 수 있습니다. 항목을 누르면 광고 구좌 필터가 그 구좌로 걸립니다.</dd>
           <dt>성과 변동 감지 <span class="tag chk">확인 필요</span></dt><dd>선택 기간 종료일 기준 최근 7일과 그 앞 7일을 광고 구좌별로 비교해 전체 매출 또는 클릭수가 50% 이상 늘거나 준 구좌를 변동이 큰 순으로 보입니다. 두 기간 모두 집행한 구좌만 대상이며 팀·MD·브랜드·광고 구좌 필터가 적용됩니다. 임계값(50%)과 비교 기준(앞 7일, 또는 전주 같은 요일)은 초안이라 확정이 필요합니다. 노출수는 측정이 시작되면 추가합니다. 항목을 누르면 그 구좌로 좁힌 캠페인 목록이 열립니다.</dd>
-          <dt>기간 바로 선택</dt><dd>필터의 이번 달·지난달·최근 7일·최근 31일·지난주(월~일) 버튼은 데이터 기준일(2026-06-30) 기준으로 시작일·종료일을 채웁니다. 고른 기간은 시작일·종료일로 고른 것과 같게 링크에 기록됩니다.</dd>
-          <dt>CSV 내려받기</dt><dd>지표 함께 보기, MD별 성과(MD × 브랜드 × 광고 구좌 전부, 펼침과 무관), 캠페인 목록(검색·정렬 적용, 더 보기로 숨은 행 포함), 광고 구좌 비교 표를 엑셀에서 바로 열리는 CSV(UTF-8)로 내려받습니다. 첫 줄에 조회기간·비교 기간·필터를 적습니다. 캠페인 화면의 '일별 RAW'는 일자 × 캠페인 긴 형식이며 열 이름은 파이프라인 데이터 계약(campaign_daily)과 같습니다(노출수는 미측정이라 없고, 클릭수는 가상 값). 파일은 화면 안에서 만들어지며 서버로 보내지 않습니다.</dd>
+          <dt>기간 바로 선택</dt><dd>필터의 이번 달·지난달·최근 7일·최근 31일·지난주(월~일) 버튼은 데이터 기준일(<span data-base></span>) 기준으로 시작일·종료일을 채웁니다. 고른 기간은 시작일·종료일로 고른 것과 같게 링크에 기록됩니다.</dd>
+          <dt>CSV 내려받기</dt><dd>지표 함께 보기, MD별 성과(MD × 브랜드 × 광고 구좌 전부, 펼침과 무관), 캠페인 목록(검색·정렬 적용, 더 보기로 숨은 행 포함), 광고 구좌 비교 표를 엑셀에서 바로 열리는 CSV(UTF-8)로 내려받습니다. 첫 줄에 조회기간·비교 기간·필터를 적습니다. 캠페인 화면의 '일별 RAW'는 일자 × 캠페인 긴 형식이며 열 이름은 파이프라인 데이터 계약(campaign_daily)과 같습니다(노출수는 미측정이라 없습니다<span data-mock>. 클릭수는 가상 값입니다</span>). 파일은 화면 안에서 만들어지며 서버로 보내지 않습니다.</dd>
           <dt>합계 행과 지표 도움말</dt><dd>캠페인 표 맨 위 줄은 검색·필터에 맞는 캠페인 전체(더 보기로 숨은 행 포함)의 합계입니다. 요약 타일의 ? 에 마우스를 올리면 지표 정의가 보입니다.</dd>
           <dt>구좌별 현황의 화면 예시</dt><dd>'구좌별 현황' 탭은 광고 구좌 안내 페이지(오른쪽 위 '광고 구좌 안내' 버튼)와 같은 순서로 영역 → 구좌 → 위치를 골라 봅니다. 그림은 안내 페이지의 앱 화면 캡처에서 구좌 주변만 잘라 넣은 것이고(탭 광고 2개는 탭 줄이 보이는 별도 캡처), 점선 상자가 해당 구좌의 위치입니다. 구좌 위치를 보여주기 위한 예시이며 선택 기간의 실제 노출 소재가 아닙니다. 메시지, 카테고리, 백화점 투뎁스, 쇼라 방송 광고, 슬라이딩 배너 구좌는 이 탭에 없습니다(다른 화면과 필터에는 그대로 있습니다). 이 탭의 수치에는 팀·MD·브랜드·기간 필터만 적용되고 광고 구좌 필터는 적용되지 않습니다.</dd>
         </dl>
-        <div class="note">이 화면은 가상 데이터로 만든 목업입니다. 실제 수치가 아니며, 화면 구조와 지표 정의를 검토하기 위한 용도입니다.</div>
+        <div class="note" data-mock>이 화면은 가상 데이터로 만든 목업입니다. 실제 수치가 아니며, 화면 구조와 지표 정의를 검토하기 위한 용도입니다.</div>
       </div>
       <div class="section-title"><h2>링크 공유와 화면 갱신</h2></div>
       <div class="card">
@@ -479,21 +483,18 @@ tr.tsum td.flat{font-weight:500;font-size:11.5px}
   </main>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="loadBox" role="status">데이터를 불러오는 중입니다.</div>
 <div id="tip" role="tooltip"></div>
 
+<script type="application/json" id="embeddedData"></script>
 <script>
 (function(){
 'use strict';
 /* ---------- 앱·기준 상수: 명칭·기준일·버전은 여기서만 바꾼다 (운영 시 meta.json 값으로 대체 예정) ---------- */
-const APP={name:'광고 성과 센터',tag:'모바일 광고 구좌 성과 조회',version:'v2.7',build:'2026-10-30'};
-const META={baseDate:'2026-06-30',pipeline:'내부 집계',priceBook:'26.08 단가표',dataKind:'가상 데이터',mock:true};
-/* ---------- 가상 데이터 생성 (시드 고정) ---------- */
-function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
-/* v2.0 기준선(시드 20261023). 시드와 호출 순서를 바꾸면 수치가 달라진다. 가상 데이터 생성부는 의도한 변경 외에는 수정하지 말 것. */
-const R=rng(20261023);
-const pick=a=>a[Math.floor(R()*a.length)];
-const between=(a,b)=>a+R()*(b-a);
-
+const APP={name:'광고 성과 센터',tag:'모바일 광고 구좌 성과 조회',version:'v2.8',build:'2026-12-22'};
+/* v2.8: 매일 바뀌는 값(기준일·범위·팀/MD/브랜드·실적)은 전부 DATA(data/ 폴더)에서 온다. 여기에 날짜나 실적을 적지 않는다. */
+function start(DATA){
+const META={baseDate:DATA.meta.base_date,dataKind:DATA.meta.mock?'가상 데이터':'실데이터',mock:DATA.meta.mock};
 const BU_ORDER=["MD전략Division", "패션사업부", "트렌드사업부", "뷰티사업부", "식품사업부", "리빙사업부", "라이프사업부", "영업전략담당", "미래성장추진담당"];
 const TAB_ORDER=["팝업", "탭 광고", "현대홈쇼핑탭", "메시지", "검색 광고", "현대백화점탭", "카테고리", "라이브", "쇼라 방송 광고", "슬라이딩 배너"];
 const SLOTS=[
@@ -551,200 +552,27 @@ const SLOTS=[
  {id:'live_push',name:'쇼라 앱푸쉬',group:'쇼라 앱푸쉬',tab:'쇼라 방송 광고',rate:100,rateLabel:'100',unit:'1시간',unitDays:1,w:1,imp:[60000,100000],dur:[1,1]},
  {id:'live_slide',name:'쇼라 슬라이딩 배너',group:'쇼라 슬라이딩 배너',tab:'슬라이딩 배너',rate:120,rateLabel:'120',unit:'일',unitDays:1,w:1,imp:[30000,55000],dur:[1,2]}
 ];
-/* 사업부·팀·MD 코드·상품대분류·브랜드는 실적 엑셀(상품상세 실적 시트)과 배너 마스터에서 추출한 실제 값(2026-10-23). 브랜드는 MD별 실적 행 수 상위 8개. 구좌는 26.08 광고상품 단가표 전부(패키지 제외). */
-const MDS=[
- {code:'1175',team:'멀티커머스팀',bu:'MD전략Division',cat:'이미용',w:1.76,growth:0.94,brands:['명품화장품 유스트','정샘물','논픽션']},
- {code:'7002',team:'멀티커머스팀',bu:'MD전략Division',cat:'패션의류',w:2.41,growth:1.23,brands:['온앤온(백화점)','올리브데올리브(백화점)','라인(백화점)','케네스레이디(백화점)','베네통(현대아울렛)','ZOOC(백화점)','잇미샤(백화점)','보브(백화점)']},
- {code:'7003',team:'멀티커머스팀',bu:'MD전략Division',cat:'보석/장신구',w:3.37,growth:1.09,brands:['티르리르(백화점)','캉골(백화점)','스와로브스키(백화점)','닥스구두(백화점)','슈콤마보니_신상품(백화점)','JJ퀸(백화점)','미소페(백화점)','소다(백화점)']},
- {code:'7004',team:'멀티커머스팀',bu:'MD전략Division',cat:'이미용',w:5.28,growth:0.93,brands:['명품화장품 디올','명품화장품 CHANEL','명품화장품 SK-Ⅱ','명품화장품 겔랑','명품화장품 메이크업포에버','명품화장품 베네피트','명품화장품 몰튼브라운','명품화장품 시슬리']},
- {code:'7005',team:'멀티커머스팀',bu:'MD전략Division',cat:'출산/육아',w:4.35,growth:1.0,brands:['크록스(백화점)','아디다스키즈(백화점)','슈슈앤크라(백화점)','베베드피노(백화점)','디즈니(백)','블루독베이비(백화점)','뉴발란스키즈(백화점)','타미힐피거칠드런(백화점)']},
- {code:'7006',team:'멀티커머스팀',bu:'MD전략Division',cat:'패션의류',w:1.58,growth:1.02,brands:['나이키(백화점)','명품화장품 록시땅','명품화장품 디올']},
- {code:'7008',team:'멀티커머스팀',bu:'MD전략Division',cat:'디지털/가전',w:1.82,growth:1.28,brands:['삼성전자(백화점)','드롱기(백화점)']},
- {code:'7009',team:'멀티커머스팀',bu:'MD전략Division',cat:'주방',w:2.0,growth:1.24,brands:['빌레로이앤보흐(백화점)','드부이에(백화점)','포트메리온(백화점)','WMF(백화점)','BRK(백화점)','에델코첸(백화점)','오덴세(백화점)','르크루제(백화점)']},
- {code:'7010',team:'멀티커머스팀',bu:'MD전략Division',cat:'식품',w:3.13,growth:0.97,brands:['(미)명절 현대그린푸드(백화점)','(백) 오설록','(백)그래인스쿠키','(백) CJ제일제당','콤비타(백화점)','(백) 센트룸','이대명과 (아)','(백) 한국맥꾸룸']},
- {code:'7011',team:'멀티커머스팀',bu:'MD전략Division',cat:'스포츠/레저',w:4.58,growth:0.96,brands:['나이키(백화점)','아디다스(백화점/정상)','아디다스(백화점/행사)','나이키골프(백화점)','와이드앵글(백화점)','스케쳐스(백화점)','뉴에라(백화점)','컨버스(백화점)']},
- {code:'7012',team:'멀티커머스팀',bu:'MD전략Division',cat:'패션의류',w:2.89,growth:1.12,brands:['레노마 캐주얼(백화점)','시리즈(백화점)','예작(백화점)','닥스셔츠(백화점)','레노마 와이셔츠(백화점)','커스텀멜로우(백화점)','올젠(백화점)','카운테스마라 와이셔츠(백화점)']},
- {code:'7013',team:'멀티커머스팀',bu:'MD전략Division',cat:'패션의류',w:3.78,growth:1.12,brands:['지오다노(백화점)','게스진(백화점)','폴햄(백화점)','Thursday Island(백화점)','커버낫(백화점_캐주얼)','타미진(백화점)','리바이스(백화점)','Calvin Klein Jeans(백화점)']},
- {code:'7014',team:'멀티커머스팀',bu:'MD전략Division',cat:'패션의류',w:3.23,growth:1.28,brands:['오일릴리(백화점)','폴로랄프로렌(백화점)','모조에스핀(백화점)','폴로랄프로렌여성(백화점)','올리비아로렌(백화점)','쉬즈미스_프리미엄(백화점)','BCBG(백화점)','로렌(백화점)']},
- {code:'7015',team:'멀티커머스팀',bu:'MD전략Division',cat:'패션의류',w:3.77,growth:0.82,brands:['코데즈컴바인(백화점)','레코브(백화점)','SOUP(백화점)','리스트1(백화점)','러브앤쇼(백화점)','플라스틱아일랜드(백화점)','에이루브(백화점)','JJ지고트(백화점)']},
- {code:'7017',team:'멀티커머스팀',bu:'MD전략Division',cat:'이미용',w:4.84,growth:1.02,brands:['명품화장품 입생로랑','명품화장품 랑콤','명품화장품 구찌뷰티','명품화장품 르네휘테르','명품화장품(한) 더 후','명품화장품(한) 정샘물','명품화장품 키엘','명품화장품 조르지오아르마니 코스메틱']},
- {code:'7018',team:'멀티커머스팀',bu:'MD전략Division',cat:'패션잡화',w:3.68,growth:0.88,brands:['메트로시티 핸드백(백화점)','코치 핸드백(백화점)','롱샴 핸드백(백화점)','루이까또즈 핸드백(백화점)','소울백(백화점)','분크(백화점)','만다리나덕 (백화점)','질스튜어트 핸드백(백화점)']},
- {code:'7019',team:'멀티커머스팀',bu:'MD전략Division',cat:'스포츠/레저',w:3.19,growth:1.28,brands:['K2(백화점)','노스페이스(백화점)','디스커버리(백화점)','코오롱스포츠(백화점)','스노우피크(백화점)','파타고니아(백화점)','내셔널지오그래픽(백화점)','네파(백화점)']},
- {code:'7020',team:'멀티커머스팀',bu:'MD전략Division',cat:'이미용',w:3.74,growth:1.13,brands:['명품화장품 록시땅','명품화장품 나스','명품화장품 시세이도','명품화장품 끌레드뽀 보떼','명품화장품 오에라']},
- {code:'7100',team:'멀티커머스팀',bu:'MD전략Division',cat:'이미용',w:3.97,growth:1.01,brands:['명품화장품 바비브라운','명품화장품 MAC','명품화장품 딥티크','명품화장품 조말론런던','명품화장품 에스티로더','명품화장품 모로칸오일','명품화장품 바이레도','명품화장품 로에베퍼퓸']},
- {code:'8076',team:'멀티커머스팀',bu:'MD전략Division',cat:'패션잡화',w:1.93,growth:0.96,brands:['리드볼트(웹)','헤이데이무드','티디마켓','우노데베인떼']},
- {code:'8078',team:'멀티커머스팀',bu:'MD전략Division',cat:'패션의류',w:1.53,growth:1.33,brands:['파슨스']},
- {code:'8079',team:'멀티커머스팀',bu:'MD전략Division',cat:'패션의류',w:1.71,growth:0.96,brands:['나이키(백화점)','명품화장품 록시땅','명품화장품 디올']},
- {code:'8080',team:'멀티커머스팀',bu:'MD전략Division',cat:'패션의류',w:1.17,growth:1.12,brands:['나이키(백화점)','명품화장품 록시땅','명품화장품 디올']},
- {code:'8104',team:'멀티커머스팀',bu:'MD전략Division',cat:'패션의류',w:3.04,growth:0.94,brands:['쥬시쥬디(웹)','마쟈(웹)','더엣지(웹)','마인드브릿지 우먼','켈리도나휴(웹)','퀸이즈','셀렙샵(웹)','씨(웹)']},
- {code:'8283',team:'옴니커머스팀',bu:'MD전략Division',cat:'패션의류',w:1.41,growth:1.23,brands:['어반어라운드','휠라','모덴','라씨엔토','USPA','DKNY골프','팀버랜드','시슬리']},
- {code:'1097',team:'패션1Lab',bu:'패션사업부',cat:'패션의류',w:2.33,growth:1.19,brands:['고비','로얄메르']},
- {code:'1197',team:'패션1Lab',bu:'패션사업부',cat:'패션의류',w:3.79,growth:0.82,brands:['1A CLASSE']},
- {code:'1198',team:'패션1Lab',bu:'패션사업부',cat:'패션의류',w:2.36,growth:0.82,brands:['누캐시미어','올라카일리']},
- {code:'8046',team:'패션1Lab',bu:'패션사업부',cat:'패션의류',w:3.49,growth:1.27,brands:['라코스테(LACOSTE)','에잇세컨즈','피네플리츠(TV)','세인트제임스','체이스컬트','제이바이','피네플리츠(웹)','로가디스(Rogatis)']},
- {code:'8086',team:'패션1Lab',bu:'패션사업부',cat:'패션의류',w:5.98,growth:0.95,brands:['유어하젤','타미진(신상)','플리츠무드(PREMIUM)','모리스커밍홈(에이블에이치)','에펠르(Epelle)','타미힐피거(웹_우수고객)','타미진(인픽스)','타미힐피거(여성신상)']},
- {code:'8095',team:'패션1Lab',bu:'패션사업부',cat:'패션의류',w:4.32,growth:1.28,brands:['폴로랄프로렌(공식)','헤지스남성 (LF본사)','헤지스여성 신상','빈폴레이디스(Beanpole Ladies)','럭키슈에뜨(정상)','헤지스여성 (LF본사)','빈폴레이디스(이월)','빈폴Kids']},
- {code:'8889',team:'패션1Lab',bu:'패션사업부',cat:'패션잡화',w:3.9,growth:1.25,brands:['아디다스/푸마외(비노출)','푸마 바디웨어','etc.기타','써스데이아일랜드(위즈원)','캘빈클라인 언더웨어(병행수입)','아디다스 언더웨어','닥스스카프(잡화)','예본모피']},
- {code:'1067',team:'패션2Lab',bu:'패션사업부',cat:'언더웨어',w:2.52,growth:1.22,brands:['보디가드(언더웨어)','로맨틱블룸','푸마','감각미','원더브라','에스까다','베네통','캘빈클라인스포츠']},
- {code:'1185',team:'패션2Lab',bu:'패션사업부',cat:'패션의류',w:2.04,growth:0.88,brands:['디아루체','라씨엔토','에이앤디','카프레라','엘르','더스튜디오케이','브루노제이','라라쎄시크']},
- {code:'1285',team:'패션2Lab',bu:'패션사업부',cat:'패션의류',w:2.0,growth:1.09,brands:['이상봉','도띠','메시제이','제이시글램','엔엔에프','티나쉐','로라파커','크리스티나앤코']},
- {code:'1286',team:'패션2Lab',bu:'패션사업부',cat:'패션의류',w:1.82,growth:1.18,brands:['에바큐브','크레송','GGPX','부르다문','오리지날리','지니나나','마담엘레강스','바네사리찌']},
- {code:'1052',team:'패션3Lab',bu:'패션사업부',cat:'패션의류',w:3.09,growth:1.08,brands:['머티리얼랩','제이바이','스노야','유로컬렉션']},
- {code:'1152',team:'패션3Lab',bu:'패션사업부',cat:'패션의류',w:1.87,growth:1.19,brands:['플리츠미','라칼로','로보','테디크루','지베르니','비알트','지프레세','밀라']},
- {code:'1069',team:'패션4Lab',bu:'패션사업부',cat:'스포츠/레저',w:3.32,growth:1.12,brands:['어반어라운드','캘빈클라인(비)','막스마라','캘빈클라인스포츠','카파(비)','푸마(비)','베네통','아솔로(ASOLO)']},
- {code:'1168',team:'패션4Lab',bu:'패션사업부',cat:'스포츠/레저',w:2.61,growth:1.17,brands:['어반어라운드','USPA','비버리힐스폴로클럽']},
- {code:'1169',team:'패션4Lab',bu:'패션사업부',cat:'패션의류',w:2.19,growth:0.98,brands:['라일앤스콧','아보크','태그미','라우라비아조띠','올리브그린','펠틱스','정호진','비버리힐스폴로클럽']},
- {code:'2018',team:'노블레스팀',bu:'트렌드사업부',cat:'패션의류',w:2.81,growth:1.21,brands:['버버리','가니','골든클레프','막스마라','구찌','폴로','지방시','페라가모']},
- {code:'1070',team:'레포츠팀',bu:'트렌드사업부',cat:'스포츠/레저',w:1.41,growth:0.97,brands:['팬암','스케쳐스','바이오핏','NFL','페리엘리스']},
- {code:'1171',team:'레포츠팀',bu:'트렌드사업부',cat:'스포츠/레저',w:1.47,growth:1.19,brands:['울시','라스튜디오','M·U SPORTS','테바 (TEVA)']},
- {code:'1172',team:'레포츠팀',bu:'트렌드사업부',cat:'스포츠/레저',w:1.37,growth:0.81,brands:['지프','에스카다 스포츠','아카이브1.61','레드캠프']},
- {code:'1173',team:'레포츠팀',bu:'트렌드사업부',cat:'패션의류',w:1.88,growth:1.23,brands:['아이그너','애비뉴투지(웹)']},
- {code:'8071',team:'레포츠팀',bu:'트렌드사업부',cat:'스포츠/레저',w:2.09,growth:0.88,brands:['나이키코리아공식(진행코드)','크록스','아식스']},
- {code:'8072',team:'레포츠팀',bu:'트렌드사업부',cat:'스포츠/레저',w:2.9,growth:1.32,brands:['나이키코리아공식(진행코드)','베이직하우스(TBH글로벌)','유즈유','라파파','테바 (TEVA)','나이키','아이워너','아리프']},
- {code:'8074',team:'레포츠팀',bu:'트렌드사업부',cat:'스포츠/레저',w:1.24,growth:0.92,brands:['나이키코리아공식(진행코드)','크록스','아식스']},
- {code:'8099',team:'레포츠팀',bu:'트렌드사업부',cat:'스포츠/레저',w:3.85,growth:0.85,brands:['크록스','아식스','데상트','티원(Hmall)','내셔널지오그래픽(일반웹_신상)','내셔널지오그래픽(일반웹)','내셔널지오그래픽(일반웹용품)','아레나']},
- {code:'1080',team:'패션잡화팀',bu:'트렌드사업부',cat:'패션잡화',w:1.94,growth:0.82,brands:['앤솔로지','루이까또즈 스카프','스케쳐스','르무통','버버리','안나수이','리에티 선글라스','코지앤픽']},
- {code:'1134',team:'패션잡화팀',bu:'트렌드사업부',cat:'패션잡화',w:1.8,growth:1.3,brands:['브루노말리','나인웨스트','비버리힐스폴로클럽','한국금거래소','마이클코어스(MICHAEL KORS)본사공식전용','피플오브더월드','가이거','캄포마르지오']},
- {code:'1189',team:'패션잡화팀',bu:'트렌드사업부',cat:'보석/장신구',w:1.58,growth:1.25,brands:['에코에','사토리산','시슬리','내셔널지오그래픽','슈올즈','한국중앙금거래소','베네통']},
- {code:'8016',team:'패션잡화팀',bu:'트렌드사업부',cat:'패션잡화',w:1.24,growth:1.13,brands:['르무통(VIP)','버버리','마이클코어스(VIP)']},
- {code:'8018',team:'패션잡화팀',bu:'트렌드사업부',cat:'패션잡화',w:3.33,growth:1.19,brands:['스케쳐스','금강제화','금강제화(VIP)','아시아골드','베르만(BERMAN)','수앤진골드','디디에두보','빈폴ACC']},
- {code:'8025',team:'패션잡화팀',bu:'트렌드사업부',cat:'패션잡화',w:2.83,growth:1.16,brands:['에이플심플','컬러샵','예루살렘샌들','핏플랍(온라인)','조르지제','골드무드','한국귀금속보석거래소','에떼르노']},
- {code:'8059',team:'패션잡화팀',bu:'트렌드사업부',cat:'패션잡화',w:3.81,growth:1.13,brands:['르무통(VIP)','마이클코어스(VIP)','컨버스(VIP)','마이클코어스(MICHAEL KORS)본사공식전용','키플링(VIP)','마이클코어스(MICHAEL KORS)','올림피아(VIP)','르무통']},
- {code:'8065',team:'패션잡화팀',bu:'트렌드사업부',cat:'패션잡화',w:2.72,growth:1.2,brands:['버버리','막스마라','페라가모','구찌','헬렌카민스키','몽블랑','보테가 베네타','펜디']},
- {code:'8070',team:'패션잡화팀',bu:'트렌드사업부',cat:'패션의류',w:3.52,growth:0.9,brands:['버버리','막스마라','지방시','에트로','드래곤디퓨전','구찌','메종키츠네','몽클레어']},
- {code:'8075',team:'패션잡화팀',bu:'트렌드사업부',cat:'패션잡화',w:1.96,growth:1.26,brands:['스케쳐스']},
- {code:'8093',team:'패션잡화팀',bu:'트렌드사업부',cat:'패션잡화',w:3.19,growth:1.16,brands:['르무통(VIP)','버버리','마이클코어스(VIP)']},
- {code:'8150',team:'패션잡화팀',bu:'트렌드사업부',cat:'패션잡화',w:3.76,growth:0.85,brands:['MCRN','세라','삼성금거래소(hmall)','예르세 (YERSE)','JJQEEN(Hmall)','CJP주얼리','ICEBALL','장폴클라리쎄']},
- {code:'8520',team:'패션잡화팀',bu:'트렌드사업부',cat:'보석/장신구',w:3.32,growth:0.87,brands:['한국금거래소','엘렌주얼리','지금이야','골든듀','한국금다이아몬드','도로시','오팔하우스','순금나라']},
- {code:'1102',team:'뷰티1팀',bu:'뷰티사업부',cat:'이미용',w:1.71,growth:0.95,brands:['센텔리안','매스티나','뉴트리코어','더마시모','매스티나(온라인)','데싱디바','메디큐브','리에노']},
- {code:'1130',team:'뷰티1팀',bu:'뷰티사업부',cat:'이미용',w:1.55,growth:1.23,brands:['메디힐','설화수(뷰티)','헤라(뷰티)']},
- {code:'1202',team:'뷰티1팀',bu:'뷰티사업부',cat:'이미용',w:2.59,growth:0.95,brands:['바이아우어','달바','히말라야','메디필','AHC','쏘헤어','도미나스','리더스코스메틱']},
- {code:'8023',team:'뷰티1팀',bu:'뷰티사업부',cat:'이미용',w:3.48,growth:1.05,brands:['메디힐','눅스','바이탈뷰티','바닐라코','닥터펩티','닥터브로너스','카밀','유리아쥬']},
- {code:'8067',team:'뷰티1팀',bu:'뷰티사업부',cat:'이미용',w:3.11,growth:1.07,brands:['설화수(뷰티)','헤라(뷰티)','설화수(적립O)','에스트라','프리메라(뷰티)','멜리지 1826','아이오페(뷰티)','꼬달리']},
- {code:'8087',team:'뷰티1팀',bu:'뷰티사업부',cat:'이미용',w:3.47,growth:1.08,brands:['센텔리안24(WEB)','니베아','엘지생활건강(뷰티)','AHC','3CE','동구밭','오그램코스메틱스','헤어플러스']},
- {code:'1075',team:'뷰티2팀',bu:'뷰티사업부',cat:'이미용',w:3.3,growth:0.84,brands:['이지듀','보로탈코','딸고','코티지','셀라보','릴라스틸','기노','베나모르']},
- {code:'1533',team:'뷰티2팀',bu:'뷰티사업부',cat:'이미용',w:3.11,growth:1.26,brands:['에이지투웨니스','가히','김정문','리파','츠바키','리브이셀','셀폰즈','센카']},
- {code:'8077',team:'뷰티2팀',bu:'뷰티사업부',cat:'이미용',w:1.85,growth:0.9,brands:['클리오(웹)']},
- {code:'1076',team:'뷰티브랜드팀',bu:'뷰티사업부',cat:'이미용',w:3.4,growth:0.97,brands:['씨드비','세포랩','아미니','글램팜','바리바디','꾸데끌라','닥터브로너스','재클린스타일']},
- {code:'2533',team:'뷰티브랜드팀',bu:'뷰티사업부',cat:'이미용',w:1.94,growth:0.9,brands:['클랍','프라우카','트록세덤','티스','엔알랩','닥터큐먼']},
- {code:'1059',team:'건강식품1팀',bu:'식품사업부',cat:'식품',w:1.53,growth:0.94,brands:['닥터린','에이투젠','팔레오','뉴트리코어','오라틱스','일양약품(주)','메이준뉴트리','유한양행']},
- {code:'1159',team:'건강식품1팀',bu:'식품사업부',cat:'식품',w:2.74,growth:1.08,brands:['일동후디스','덴프스','크놀라','하루틴','아이비알꿀','올바이오','크리스찬한센','아라타키']},
- {code:'1160',team:'건강식품1팀',bu:'식품사업부',cat:'식품',w:1.78,growth:1.26,brands:['에이스바이옴','대상','한미두유','프롬바이오','뉴온','그린넛','휴럼','닥터블릿']},
- {code:'1260',team:'건강식품1팀',bu:'식품사업부',cat:'식품',w:1.29,growth:0.81,brands:['비비슨','허벌랜드']},
- {code:'8701',team:'건강식품1팀',bu:'식품사업부',cat:'식품',w:4.87,growth:1.18,brands:['닥터린(온)','비에날씬(온)','올바른','셀게이트','두드림','바디닥터스(온)','뉴오리진','로버츠베리에']},
- {code:'8892',team:'건강식품1팀',bu:'식품사업부',cat:'식품',w:4.5,growth:0.87,brands:['GNM자연의품격','셀렉스','헬로바이오','콤비타','일동후디스','일동후디스(건)','네추럴라이즈','아티키']},
- {code:'8898',team:'건강식품1팀',bu:'식품사업부',cat:'식품',w:4.56,growth:1.06,brands:['종근당건강','뉴트리원','남양유업','홀라이프','에스더포뮬러','바디랩','락티브','일양약품(주)']},
- {code:'1090',team:'건강식품2팀',bu:'식품사업부',cat:'식품',w:2.72,growth:1.32,brands:['드시모네','데이즈온','(TV)매일유업','뉴트리원','엘루비','콤비타','도피러스알엑스','켈리함']},
- {code:'1183',team:'건강식품2팀',bu:'식품사업부',cat:'식품',w:2.48,growth:0.96,brands:['종근당건강','이알하나','포모라인','위바이옴','알프이뮨','파로','건풍바이오','배한호']},
- {code:'1058',team:'일반식품1팀',bu:'식품사업부',cat:'식품',w:2.38,growth:0.93,brands:['빅마마','KJFOOD','제주가마당','삼육','망고','샘s미트','신화당제과','Juver']},
- {code:'1158',team:'일반식품1팀',bu:'식품사업부',cat:'식품',w:2.86,growth:1.11,brands:['안유성명장','완도전복주식회사','코우카키스','로지나','늘해랑','워커힐','아라향','김동완']},
- {code:'1184',team:'일반식품1팀',bu:'식품사업부',cat:'식품',w:2.83,growth:1.16,brands:['홍쌍리','박정수','오늘따온','사대부집곳간','(주)베네팜','보리담은','베네팜','현대그린푸드']},
- {code:'1131',team:'일반식품2팀',bu:'식품사업부',cat:'식품',w:4.32,growth:0.97,brands:['바이오헬스팜(일반웹)','CJ제일제당','동원 F&B','퍼실','대복','착한식탁','삼백곶감','글래드']},
- {code:'8021',team:'일반식품2팀',bu:'식품사업부',cat:'식품',w:4.06,growth:1.31,brands:['사미헌','삼마켓','하남쭈꾸미','풀무원','솔직한우','경복궁','먹거리본부','아이홈푸드']},
- {code:'8091',team:'일반식품2팀',bu:'식품사업부',cat:'식품',w:5.12,growth:0.89,brands:['스타벅스','웅진식품','연세두유','풀무원샘물','담꽃','제주삼다수','아망떼','롯데칠성']},
- {code:'8098',team:'일반식품2팀',bu:'식품사업부',cat:'식품',w:5.34,growth:1.05,brands:['대현상회','동원','헬스베버리지','전라도청년','집밥장인','종가','범표어묵','차마루 정읍쌍화차']},
- {code:'8702',team:'일반식품2팀',bu:'식품사업부',cat:'식품',w:6.46,growth:1.1,brands:['세이브밀','이디야','푸르젠','참맛나 김치','한상궁김치','호정가','더조은푸드','농심']},
- {code:'8703',team:'일반식품2팀',bu:'식품사업부',cat:'식품',w:4.87,growth:0.92,brands:['가공식품(기타)','산해직송','애플리아','제철엔','바담','대천김','돌담프룻','리타방앗간']},
- {code:'8891',team:'일반식품2팀',bu:'식품사업부',cat:'식품',w:5.76,growth:0.89,brands:['청담마켓','자연맛남','인정식탁','제주고씨네','바다씨쌀롱','브랜드없음','농협안심한우','연프레시']},
- {code:'8896',team:'일반식품2팀',bu:'식품사업부',cat:'식품',w:3.65,growth:1.05,brands:['달찐과일','식식한상','감동','남도사랑','김의준고구마','과일꾼','삼남매네','현대명가']},
- {code:'8899',team:'일반식품2팀',bu:'식품사업부',cat:'식품',w:5.52,growth:0.82,brands:['산과들에','하루견과','베네플','신라명과','대우미곡','오리온','연세두유','화과방']},
- {code:'1065',team:'가전팀',bu:'리빙사업부',cat:'디지털/가전',w:1.96,growth:1.23,brands:['무아스(MOOAS)','미닉스','삼성(SAMSUNG)','LG(엘지)']},
- {code:'1066',team:'가전팀',bu:'리빙사업부',cat:'디지털/가전',w:1.55,growth:1.15,brands:['르젠','드리미','쿠쿠','에코백스','젠코리아']},
- {code:'1165',team:'가전팀',bu:'리빙사업부',cat:'디지털/가전',w:1.29,growth:0.82,brands:['코지마']},
- {code:'4504',team:'가전팀',bu:'리빙사업부',cat:'디지털/가전',w:2.96,growth:1.07,brands:['다이슨','다이슨(hmall)','로보락','드리미']},
- {code:'8028',team:'가전팀',bu:'리빙사업부',cat:'디지털/가전',w:1.55,growth:0.86,brands:['로보락']},
- {code:'8037',team:'가전팀',bu:'리빙사업부',cat:'디지털/가전',w:1.62,growth:1.08,brands:['삼성(무이자)','샥즈','미니빅']},
- {code:'8041',team:'가전팀',bu:'리빙사업부',cat:'생활/건강',w:2.82,growth:0.94,brands:['까사니','송월타올','로보락(qrevo용)','비트','필립스','etc.기타','신일','벨라독스']},
- {code:'8058',team:'가전팀',bu:'리빙사업부',cat:'생활/건강',w:2.66,growth:1.32,brands:['알파문구','쿠쿠','포렉스','3M','아낙(ANAC)','스마트핏','LG','삼성전자']},
- {code:'1062',team:'리빙팀',bu:'리빙사업부',cat:'생활/건강',w:2.33,growth:0.98,brands:['피죤','모나리자','이지드롭','루나앤슬립','풀리오','아바','퍼실','깨끗한나라']},
- {code:'1064',team:'리빙팀',bu:'리빙사업부',cat:'생활/건강',w:2.19,growth:1.11,brands:['비스테이지','덴티스테','국가유산진흥원','페츠모아','왓아릴리프','그란츠','욕실의여왕','리바인']},
- {code:'1099',team:'리빙팀',bu:'리빙사업부',cat:'생활/건강',w:2.37,growth:1.23,brands:['워터픽','대성쎌틱','보이러','에브리봇','똘똘한쇼','생활공작소','이브맘하우스','퓨레어']},
- {code:'8015',team:'리빙팀',bu:'리빙사업부',cat:'인테리어',w:2.68,growth:1.11,brands:['지누스','로쏘가구','금성침대 베드리움','리바트','우아미가구','핀란디아(가구)','현대의료기','대림바스']},
- {code:'8020',team:'리빙팀',bu:'리빙사업부',cat:'인테리어',w:3.85,growth:1.27,brands:['에어룸','템퍼코리아','파르페by알레르망','리브맘','리디아알엔씨','송월타올','무케렌시아','테리파머']},
- {code:'8022',team:'리빙팀',bu:'리빙사업부',cat:'생활/건강',w:6.27,growth:1.23,brands:['LG생활건강','피죤','프로쉬','엘지생활건강(세트)','휴홈','애경','깨끗한나라','(주)유한양행']},
- {code:'8047',team:'리빙팀',bu:'리빙사업부',cat:'인테리어',w:3.15,growth:1.05,brands:['시몬스','자코모','에이스침대','다우닝가구','살림의기술','휴도','ESSA']},
- {code:'8092',team:'리빙팀',bu:'리빙사업부',cat:'생활/건강',w:5.55,growth:1.27,brands:['한예지','할인바이할인','프로그','농심','깨끗한나라','센소다인','종근당건강','파크론']},
- {code:'8895',team:'리빙팀',bu:'리빙사업부',cat:'인테리어',w:3.48,growth:1.32,brands:['삼익가구','비앙스','공간미가구','듀오백','파트라','르젠','니스툴그로우','쉬젤']},
- {code:'1060',team:'주방팀',bu:'리빙사업부',cat:'주방',w:1.53,growth:1.0,brands:['타파웨어','렌지프로','샐마','파베르','누름잠그미','더스텐','에버홈','바겐슈타이거']},
- {code:'1061',team:'주방팀',bu:'리빙사업부',cat:'디지털/가전',w:1.91,growth:0.84,brands:['테팔','리오홈','스위스 밀리터리','리오쿡','플랜잇','땡스소윤','데비마이어','디온리']},
- {code:'1100',team:'주방팀',bu:'리빙사업부',cat:'주방',w:1.53,growth:0.97,brands:['체스키포슬란','BRK','칼만','포트메리온','레녹스','쿠진아트']},
- {code:'1161',team:'주방팀',bu:'리빙사업부',cat:'주방',w:1.47,growth:0.89,brands:['락앤락']},
- {code:'8019',team:'주방팀',bu:'리빙사업부',cat:'주방',w:3.23,growth:0.95,brands:['코렐','휘슬러','테팔(그룹세브)','테팔','스탠리','테팔(Tefal)','뉴트리닌자','AMT']},
- {code:'8102',team:'주방팀',bu:'리빙사업부',cat:'주방',w:3.59,growth:1.11,brands:['타파웨어','놋담','락앤락','해피콜(주방)','이지앤프리','밧드야','네오플램','풍년(주방)']},
- {code:'1053',team:'렌탈팀',bu:'라이프사업부',cat:'생활/건강',w:3.09,growth:0.92,brands:['세라젬(적립X)','리딩게이트','휴렉','백조씽크','백조','VIPKID','하이도도','스카이랩스']},
- {code:'1094',team:'렌탈팀',bu:'라이프사업부',cat:'생활/건강',w:2.57,growth:1.18,brands:['라클라우드','바디프랜드','듀얼소닉','쇼박스','롯데제이티비','룸디','디라이프','바디프랜드 mini']},
- {code:'1212',team:'액티브라이프팀',bu:'라이프사업부',cat:'식품',w:2.7,growth:1.13,brands:['곡물도감','워커힐호텔','창화당','정성드리','살로만','대천김','김소형원방','김소형다이어트']},
- {code:'1213',team:'액티브라이프팀',bu:'라이프사업부',cat:'식품',w:2.7,growth:0.85,brands:['대한제일미','포미','에쉬레','라꽁비에뜨','창억떡','AMT','산림조합중앙회','미스터밀크']},
- {code:'8024',team:'액티브라이프팀',bu:'라이프사업부',cat:'스포츠/레저',w:1.41,growth:0.9,brands:['헤지스골프(정상/일반웹)','etc.기타','젝시오(던롭)','세인트나인','닥스골프(이월_일반웹)']},
- {code:'8061',team:'액티브라이프팀',bu:'라이프사업부',cat:'식품',w:2.62,growth:0.84,brands:['젊은맛이야기','네파(NEPA)','가공식품(기타)','팩미인','K2(웹뜰쿠폰)','네파(가격통제)','닛신','에스비']},
- {code:'8063',team:'액티브라이프팀',bu:'라이프사업부',cat:'출산/육아',w:2.98,growth:1.21,brands:['레고공식','레고','도노도노','루솔','베베스트(주)','알집매트','제로블럭','이음(유아)']},
- {code:'8094',team:'액티브라이프팀',bu:'라이프사업부',cat:'문화/취미',w:1.99,growth:0.94,brands:['밸롭','아임에코','유어버스데이','비와이씨','핏펫','골드로니','듀파인','온예록']},
- {code:'8096',team:'액티브라이프팀',bu:'라이프사업부',cat:'출산/육아',w:3.32,growth:0.9,brands:['아망떼','깨끗한나라','슈퍼딥큐','네츄럴오가닉','유한킴벌리(생리대)','다이아핏','모윰','빈다']},
- {code:'8100',team:'액티브라이프팀',bu:'라이프사업부',cat:'문화/취미',w:1.53,growth:1.01,brands:['킹펫','차일디','하림펫푸드','비와이씨','네츄럴코어','마즈','시저','에코임팩트']},
- {code:'1072',team:'여행팀',bu:'라이프사업부',cat:'서비스',w:1.73,growth:1.0,brands:['르부르낙산','코오롱호텔','세인트 더 스위트 양양']},
- {code:'1089',team:'여행팀',bu:'라이프사업부',cat:'서비스',w:2.03,growth:1.23,brands:['티오엔']},
- {code:'8064',team:'여행팀',bu:'라이프사업부',cat:'서비스',w:2.24,growth:1.22,brands:['하이원리조트','세인트존스호텔','윈덤 강원 고성','속초 아이파크스위트','웰리힐리파크','휘닉스평창','오션투유리조트','티브릿지']},
- {code:'8002',team:'모바일전략팀',bu:'영업전략담당',cat:'기획/운영',w:1.53,growth:1.32,brands:['브랜드 미지정']},
- {code:'8893',team:'모바일전략팀',bu:'영업전략담당',cat:'기획/운영',w:6.06,growth:1.15,brands:['브랜드 미지정']},
- {code:'9994',team:'모바일전략팀',bu:'영업전략담당',cat:'기획/운영',w:2.05,growth:1.09,brands:['브랜드 미지정']},
- {code:'5502',team:'브랜드커뮤니케이션팀',bu:'영업전략담당',cat:'기획/운영',w:2.58,growth:0.91,brands:['브랜드 미지정']},
- {code:'9012',team:'브랜드커뮤니케이션팀',bu:'영업전략담당',cat:'기획/운영',w:1.8,growth:1.22,brands:['브랜드 미지정']},
- {code:'8991',team:'쇼핑라이브팀',bu:'영업전략담당',cat:'기획/운영',w:1.47,growth:0.92,brands:['밋앤밀','해외직구(쇼라)','로만손']},
- {code:'9033',team:'쇼핑라이브팀',bu:'영업전략담당',cat:'식품',w:2.21,growth:1.08,brands:['밋앤밀','해외직구(쇼라)','로만손','양양하다','다산북스','김씨언니마켓','패션캣','해외직구']},
- {code:'9993',team:'쇼핑라이브팀',bu:'영업전략담당',cat:'기획/운영',w:1.73,growth:1.25,brands:['밋앤밀','해외직구(쇼라)','로만손']},
- {code:'6005',team:'프로모션팀',bu:'영업전략담당',cat:'기획/운영',w:4.21,growth:0.99,brands:['브랜드 미지정']},
- {code:'1191',team:'P.D Lab',bu:'미래성장추진담당',cat:'주방',w:3.17,growth:0.93,brands:['알레보']},
- {code:'1291',team:'P.D Lab',bu:'미래성장추진담당',cat:'주방',w:2.12,growth:0.95,brands:['뫼베','마루야마','야마치쿠','드림팜','키하라','선즈앤쿡']}
-];
-const BRAND_AOV={};
-MDS.forEach(m=>m.brands.forEach(b=>{BRAND_AOV[b]=Math.round(between(38000,160000)/1000)*1000;}));
-const THEMES=['여름 신상 기획전','단독 특가','브랜드위크','시즌오프','베스트셀러 모음','신규 론칭','주말 특집','리뷰 베스트','쿠폰 데이','한정 수량 딜',
- '겨울 준비 기획전','봄맞이 특가','가정의 달 선물','명절 선물 모음','신학기 준비','연말 결산 세일','1+1 기획','첫 구매 혜택','멤버십 데이','타임 특가'];
-const SEASON=[0.95,0.9,1.0,1.02,1.05,1.08,1.0,0.97,1.03,1.06,1.12,1.18];
-const weightedSlot=()=>{const tot=SLOTS.reduce((s,x)=>s+x.w,0);let r=R()*tot;for(const s of SLOTS){r-=s.w;if(r<=0)return s;}return SLOTS[0];};
-const weightedMd=()=>{const tot=MDS.reduce((s,x)=>s+x.w,0);let r=R()*tot;for(const m of MDS){r-=m.w;if(r<=0)return m;}return MDS[0];};
+const MDS=DATA.mds;
 const dim=(y,m)=>new Date(Date.UTC(y,m,0)).getUTCDate();
 const pad=n=>String(n).padStart(2,'0');
 const iso=(y,m,d)=>`${y}-${pad(m)}-${pad(d)}`;
-const DATA_MIN='2025-01-01', DATA_MAX='2026-06-30';
-
-const campaigns=[];let cid=1;
-[2025,2026].forEach(year=>{
-  for(let m=1;m<=12;m++){
-    if(iso(year,m,1)>DATA_MAX)break;
-    const n=140+Math.floor(R()*41);
-    for(let i=0;i<n;i++){
-      const md=weightedMd(), brand=pick(md.brands), slot=weightedSlot();
-      const dur=Math.round(between(slot.dur[0],slot.dur[1]));
-      const days=dim(year,m);
-      const start=1+Math.floor(R()*(days-dur+1));
-      const grow=(year===2025?1:md.growth)*SEASON[m-1];
-      const ctr=between(0.009,0.028), cvr=between(0.018,0.05), mult=between(1.6,3.2);
-      const daily=[];
-      for(let k=0;k<dur;k++){
-        const d=start+k; if(d>days)break;
-        const imp=Math.round(between(slot.imp[0],slot.imp[1])*between(.8,1.2));
-        const clicks=Math.round(imp*ctr*(year===2025?1:between(.95,1.15)));
-        const orders=Math.max(0,Math.round(clicks*cvr*grow*between(.7,1.3)));
-        const direct=orders*BRAND_AOV[brand]*between(.9,1.1);
-        const total=direct*mult+ (orders===0?between(0,1)*BRAND_AOV[brand]*2:0);
-        daily.push({date:iso(year,m,d),y:year,m,d,imp,clicks,orders,direct:Math.round(direct),total:Math.round(total),spend:Math.round(slot.rate*10000/slot.unitDays)});
-      }
-      campaigns.push({id:'C'+String(cid++).padStart(4,'0'),year,month:m,md,brand,slot,name:`${brand} ${pick(THEMES)}`,start:iso(year,m,start),end:daily[daily.length-1].date,daily});
-    }
-  }
-});
+const DATA_MIN=DATA.meta.data_min, DATA_MAX=DATA.meta.data_max;
+/* 단가표(SLOTS)에 없는 구좌는 버리지 않고 한 묶음으로 모은다 */
+const NO_SLOT={id:'unmapped',name:'구좌 매핑 없음',group:'구좌 매핑 없음',tab:'기타',rate:0,rateLabel:'-',unit:'-',unitDays:1};
+const campaigns=DATA.campaigns;
+campaigns.forEach(c=>{c.slot=SLOTS.find(s=>s.id===c.slotId)||NO_SLOT;});
+if(campaigns.some(c=>c.slot===NO_SLOT)){SLOTS.push(NO_SLOT);TAB_ORDER.push('기타');}
 
 /* ---------- 상태 ---------- */
 /* period: 'YYYY-MM'(월) | 'YYYY-Qn'(분기) | 'YYYY'(연도) | 'YYYY-MM-DD~YYYY-MM-DD'(기간 직접 입력, 접수일자 between)
    cmp: 'py'(전년 동기, 기본) | 'pp'(직전 기간) | 'YYYY-MM-DD~YYYY-MM-DD'(직접 입력) */
-const state={period:'2026-06',cmp:'py',team:'',md:'',brand:'',slot:'',view:'home',cSort:{key:'total',dir:-1},cLimit:15,cQuery:'',shot:'',kp:['total','spend','roas','clicks'],an:'total',kpTbl:false};
+const state={period:DATA_MAX.slice(0,7),cmp:'py',team:'',md:'',brand:'',slot:'',view:'home',cSort:{key:'total',dir:-1},cLimit:15,cQuery:'',shot:'',kp:['total','spend','roas','clicks'],an:'total',kpTbl:false};
 const BASE_DATE=META.baseDate;
-const DEFAULTS={view:'home',period:'2026-06',cmp:'py',sortKey:'total',sortDir:-1};
+const DEFAULTS={view:'home',period:DATA_MAX.slice(0,7),cmp:'py',sortKey:'total',sortDir:-1};
 const VIEWS=['home','md','campaign','slot','shot','guide'];
 const SORT_KEYS=['name','brand','md','slot','start','end','spend','total','direct','roas','clicks'];
 const SLOT_GROUPS=[...new Set(SLOTS.map(s=>s.group))];
-const YEARS=[2025,2026];
+const YEARS=[];for(let y=+DATA_MIN.slice(0,4);y<=+DATA_MAX.slice(0,4);y++)YEARS.push(y);
 const NONE='<span class="pill none">집행 없음</span>';
 const EMPTYROW='<tr><td colspan="12" class="flat" style="text-align:center;padding:18px 10px">조건에 맞는 캠페인이 없습니다.</td></tr>';
 /* ---------- 구좌별 현황 화면 예시(v2.3): 광고 구좌 안내 페이지(Hmall 광고 소개)의 앱 화면 캡처를 구좌 주변만 잘라 JPEG로 넣고, 구좌 메타와 영역 묶음을 함께 둔다(prep_shots_v2_3.py → shots_v2_3.json).
@@ -1310,7 +1138,7 @@ function campaignSorted(){
 function sumRow(rows){const s=sum(rows.map(r=>r.c));return `<tr class="tsum"><td>합계 · ${rows.length}건</td><td colspan="6" class="flat">검색·필터에 맞는 캠페인 전체(더 보기로 숨은 행 포함)</td><td class="num">${fmt.money(s.spend)}</td><td class="num">${fmt.money(s.total)}</td><td class="num">${fmt.money(s.direct)}</td><td class="num">${s.spend?fmt.pct(s.roas):'-'}</td><td class="num">${fmt.cnt(s.clicks)}</td></tr>`;}
 
 /* 요약 타일 지표 도움말(정의는 기준 안내와 같다) */
-const HELP={'전체 매출':'광고 배너로 노출된 상품의 해당 일자 전체 매출. 배너를 거치지 않은 구매도 포함하며 접수일자 기준입니다.','직접 매출':'해당 배너(전시영역코드)를 통해 발생한 거래만 집계한 매출. 직접 기여율 = 직접 매출 ÷ 전체 매출.','집행 광고비':'구좌 단가 × 과금 단위 수(26.08 단가표의 구좌별 개별 단가). 매출이 없는 노출일도 과금됩니다.','ROAS':'전체 매출 ÷ 집행 광고비. 직접 매출 기준 ROAS는 표시하지 않습니다.','클릭수':'목업은 가상 값이며 GA4 구좌별 실측값으로 교체 예정입니다. 클릭당 비용 = 집행 광고비 ÷ 클릭수.'};
+const HELP={'전체 매출':'광고 배너로 노출된 상품의 해당 일자 전체 매출. 배너를 거치지 않은 구매도 포함하며 접수일자 기준입니다.','직접 매출':'해당 배너(전시영역코드)를 통해 발생한 거래만 집계한 매출. 직접 기여율 = 직접 매출 ÷ 전체 매출.','집행 광고비':'구좌 단가 × 과금 단위 수(26.08 단가표의 구좌별 개별 단가). 매출이 없는 노출일도 과금됩니다.','ROAS':'전체 매출 ÷ 집행 광고비. 직접 매출 기준 ROAS는 표시하지 않습니다.','클릭수':(META.mock?'목업은 가상 값이며 GA4 구좌별 실측값으로 교체 예정입니다.':'GA4 구좌별 클릭수입니다.')+' 클릭당 비용 = 집행 광고비 ÷ 클릭수.'};
 const helpQ=l=>HELP[l]?`<span class="q" tabindex="0" role="img" aria-label="${esc(l)} 정의: ${esc(HELP[l])}" title="${esc(HELP[l])}">?</span>`:'';
 
 /* CSV 내려받기: data: 주소로 브라우저 안에서 파일을 만든다(서버 요청 없음). 첫 줄 = 조회기간·비교 기간·필터 */
@@ -1464,7 +1292,7 @@ function periodFromControls(){
 }
 ['fFrom','fTo'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{
   const p=periodFromControls();
-  if(p){state.period=p;state.cLimit=15;render();}else{toast('시작일과 종료일을 2025-01-01 ~ 2026-06-30 사이로, 시작일이 종료일보다 앞서게 입력해 주세요');renderFilters();}
+  if(p){state.period=p;state.cLimit=15;render();}else{toast(`시작일과 종료일을 ${DATA_MIN} ~ ${DATA_MAX} 사이로, 시작일이 종료일보다 앞서게 입력해 주세요`);renderFilters();}
 }));
 ['fCmp','fCFrom','fCTo'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{
   const m=document.getElementById('fCmp').value;
@@ -1523,6 +1351,13 @@ document.getElementById('fPresets').addEventListener('click',e=>{const b=pickBtn
 [['cCsv',csvCampaigns],['cRaw',csvRaw],['mdCsv',csvMd],['sCsv',csvSlots]].forEach(([id,fn])=>document.getElementById(id).addEventListener('click',()=>{const [n,t]=fn();download(n,t);}));
 
 /* ---------- 시작 ---------- */
+document.querySelectorAll('[data-range]').forEach(e=>{e.textContent=`${DATA_MIN} ~ ${DATA_MAX}`;});
+document.querySelectorAll('[data-base]').forEach(e=>{e.textContent=META.baseDate;});
+document.querySelectorAll('[data-mock]').forEach(e=>{e.hidden=!META.mock;});
+['fFrom','fTo','fCFrom','fCTo'].forEach(id=>{const e=document.getElementById(id);e.setAttribute('min',id[1]==='C'?(+DATA_MIN.slice(0,4)-1)+'-01-01':DATA_MIN);e.setAttribute('max',DATA_MAX);});
+/* 실데이터인데 아직 연결되지 않은 값이 있으면 숫자를 오해하지 않게 화면 위에 알린다 */
+if(!META.mock){const n=document.getElementById('dataNote');n.hidden=false;
+  n.textContent=(DATA.hasClicks?'':'클릭수는 아직 연결되지 않아 0으로 표시됩니다. ')+'상단 합계는 캠페인을 단순 합산한 값이라, 같은 상품이 여러 구좌에 노출되면 전체 매출과 ROAS가 실제보다 크게 보일 수 있습니다.';}
 document.getElementById('appName').textContent=APP.name;
 document.getElementById('appTag').textContent=APP.tag;
 document.getElementById('appFoot').textContent=`${META.mock?META.dataKind+' · ':''}${META.baseDate} · ${APP.version}`;
@@ -1539,8 +1374,75 @@ try{if(localStorage.getItem(NAV_KEY)==='1')setNavOff(true);}catch(e){}
 document.getElementById('verInfo').textContent=`화면 ${APP.version} (${APP.build} 빌드) · 데이터 기준일 ${META.baseDate} · 데이터 구분: ${META.dataKind}`;
 applyHash();
 render();
+/* END_START */
+}
+
+/* ---------- 데이터 불러오기 (v2.8, 데이터 계약 v0.2) ----------
+   data/meta.json 을 먼저 읽고, 그 안의 files 가 가리키는 CSV를 읽는다. 매일 갱신은 새 폴더에 CSV를 쓰고 meta.json 을 마지막에 교체하면 끝난다. */
+const DATA_BASE='data/',CONTRACT='0.2';
+const COLS={campaigns:['campaign_id','slot_id','전시명','start','end','bu','team','md','brand'],daily_campaign:['campaign_id','date','direct_amt','direct_qty','total_amt','spend','views','clicks'],md_dim:['md','team','bu','cat','brands']};
+function parseCSV(text,name){
+  const rows=[];let row=[],cell='',q=false;const s=text.replace(/^\ufeff/,'');
+  for(let i=0;i<s.length;i++){const ch=s[i];
+    if(q){if(ch==='"'){if(s[i+1]==='"'){cell+='"';i++;}else q=false;}else cell+=ch;}
+    else if(ch==='"')q=true;
+    else if(ch===','){row.push(cell);cell='';}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&s[i+1]==='\n')i++;row.push(cell);cell='';if(row.length>1||row[0]!=='')rows.push(row);row=[];}
+    else cell+=ch;}
+  if(q)throw new Error(name+': 파일이 중간에 끊겼습니다');
+  if(cell!==''||row.length){row.push(cell);rows.push(row);}
+  const head=rows.shift()||[];const miss=COLS[name].filter(c=>!head.includes(c));
+  if(miss.length)throw new Error(name+': 필요한 열이 없습니다('+miss.join(', ')+')');
+  return rows.map((r,i)=>{if(r.length!==head.length)throw new Error(`${name}: ${i+2}행의 열 수가 다릅니다`);const o={};head.forEach((h,k)=>{o[h]=r[k];});return o;});
+}
+function buildData(meta,files){
+  const isDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')&&!isNaN(Date.parse(s));
+  if(!meta||meta.contract_version!==CONTRACT)throw new Error(`데이터 형식 버전이 다릅니다(화면 ${CONTRACT}, 데이터 ${meta&&meta.contract_version})`);
+  if(typeof meta.mock!=='boolean')throw new Error('meta.json: mock 값(true/false)이 없습니다');
+  if(!isDay(meta.data_min)||!isDay(meta.data_max)||meta.data_min>meta.data_max||meta.base_date!==meta.data_max)throw new Error('meta.json: 데이터 범위 또는 기준일이 올바르지 않습니다');
+  const T={};Object.keys(COLS).forEach(k=>{T[k]=parseCSV(files[k],k);if(!meta.rows||meta.rows[k]!==T[k].length)throw new Error(`${k}: 건수가 맞지 않습니다(예정 ${meta.rows&&meta.rows[k]}, 실제 ${T[k].length})`);});
+  const num=(v,w)=>{const n=v===''?0:Number(v);if(!Number.isFinite(n))throw new Error(`${w}: 숫자가 아닌 값(${v})`);return n;};
+  const mds=[],byMd=new Map();
+  const addMd=(code,team,bu,cat)=>{const m={code,team,bu,cat,brands:[]};mds.push(m);byMd.set(code,m);return m;};
+  T.md_dim.forEach(r=>{if(byMd.has(r.md))throw new Error('md_dim: MD코드 중복 '+r.md);addMd(r.md,r.team,r.bu,r.cat).brands=r.brands.split('|').filter(Boolean);});
+  const byId=new Map();
+  const campaigns=T.campaigns.map(r=>{
+    if(byId.has(r.campaign_id))throw new Error('campaigns: 캠페인 ID 중복 '+r.campaign_id);
+    const end=r.end||'2099-12-31';if(!isDay(r.start)||!isDay(end))throw new Error('campaigns: 날짜 오류 '+r.campaign_id);
+    const md=byMd.get(r.md)||addMd(r.md,r.team,r.bu,'-');const brand=r.brand||'브랜드 미지정';if(!md.brands.includes(brand))md.brands.push(brand);
+    const c={id:r.campaign_id,md,brand,slotId:r.slot_id,name:r['전시명'],start:r.start,end,daily:[]};byId.set(c.id,c);return c;});
+  let clicks=false;const seen=new Set();
+  T.daily_campaign.forEach(r=>{
+    const c=byId.get(r.campaign_id),k=r.campaign_id+'|'+r.date;
+    if(!c)throw new Error('daily_campaign: 캠페인 목록에 없는 ID '+r.campaign_id);
+    if(!isDay(r.date)||r.date<meta.data_min||r.date>meta.data_max||r.date<c.start||r.date>c.end)throw new Error('daily_campaign: 기간 밖 날짜 '+k);
+    if(seen.has(k))throw new Error('daily_campaign: 같은 캠페인·일자 중복 '+k);seen.add(k);
+    if(r.clicks!=='')clicks=true;
+    c.daily.push({date:r.date,imp:num(r.views,k),clicks:num(r.clicks,k),orders:num(r.direct_qty,k),direct:num(r.direct_amt,k),total:num(r.total_amt,k),spend:num(r.spend,k)});});
+  if(!seen.size)throw new Error('daily_campaign: 실적이 0건입니다');
+  campaigns.forEach(c=>c.daily.sort((a,b)=>a.date<b.date?-1:1));
+  return {meta,mds,campaigns:campaigns.filter(c=>c.daily.length),hasClicks:clicks};
+}
+function loadFailed(e){
+  console.error(e);const b=document.getElementById('loadBox');b.hidden=false;
+  b.innerHTML='<div><b>데이터를 불러오지 못했습니다.</b><p>잠시 후 새로고침해 주세요. 계속되면 담당자에게 아래 내용을 알려 주세요.</p><p id="loadErr">'+String(e&&e.message||e).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p></div>';
+}
+function run(meta,files){start(buildData(meta,files));document.getElementById('loadBox').hidden=true;}
+async function getFile(p){
+  if(!/^[\w-]+(\/[\w-]+)*\.(json|csv)$/.test(p||''))throw new Error('meta.json: 파일 경로가 올바르지 않습니다');
+  const r=await fetch(DATA_BASE+p,{cache:p==='meta.json'?'no-store':'no-cache'});   /* 열 때마다 새 meta.json 을 받고, CSV는 바뀌었는지 서버에 확인한다 */
+  if(!r.ok)throw new Error(`${p}: 서버 응답 ${r.status}`);return r.text();
+}
+async function loadRemote(){
+  if(location.protocol==='file:')throw new Error('이 화면은 웹 주소로 열어야 합니다. 파일로 볼 때는 단일 파일판을 사용하세요.');
+  let meta;try{meta=JSON.parse(await getFile('meta.json'));}catch(e){throw e instanceof SyntaxError?new Error('meta.json: 파일이 깨졌습니다'):e;}
+  const ks=Object.keys(COLS),tx=await Promise.all(ks.map(k=>getFile(meta.files&&meta.files[k])));const files={};ks.forEach((k,i)=>{files[k]=tx[i];});run(meta,files);
+}
+const EMB=document.getElementById('embeddedData').textContent.trim();
+if(EMB){try{const d=JSON.parse(EMB);run(d.meta,d.files);}catch(e){loadFailed(e);}}
+else loadRemote().catch(loadFailed);
 })();
 </script>
-<!-- 공개용 게시본 v2.7 (2026-10-30) -->
+<!-- 공개용 게시본 v2.8 (2026-12-22) -->
 </body>
 </html>

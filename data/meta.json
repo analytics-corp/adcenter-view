@@ -1,0 +1,19 @@
+{
+  "contract_version": "0.2",
+  "mock": true,
+  "pipeline_version": "mock",
+  "built_at": "2026-12-22T00:00:00+09:00",
+  "base_date": "2026-06-30",
+  "data_min": "2025-01-01",
+  "data_max": "2026-06-30",
+  "rows": {
+    "campaigns": 2909,
+    "daily_campaign": 8679,
+    "md_dim": 142
+  },
+  "files": {
+    "campaigns": "mock-2026-06-30/campaigns.csv",
+    "daily_campaign": "mock-2026-06-30/daily_campaign.csv",
+    "md_dim": "mock-2026-06-30/md_dim.csv"
+  }
+}
