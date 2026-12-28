@@ -457,8 +457,8 @@ tr.cmp td{background:rgba(64,170,230,.14)}
 <script>
 'use strict';
 (function(){
-const APP={name:'Hmall 비즈니스 인사이트',tag:'협력사 파트너 시스템(partners_center)',version:'v1.4',build:'2026-10-30'};
-const META={baseDate:'2026-10-29',dataKind:'가상 데이터',mock:true,source:'파트너스 센터 전용 생성부(시드 20261030)',dataSha:'dbcf625042c0'};
+const APP={name:'Hmall 비즈니스 인사이트',tag:'협력사 파트너 시스템(partners_center)',version:'v1.4',build:'2026-12-28'};
+const META={baseDate:'2026-11-30',dataKind:'가상 데이터',mock:true,source:'파트너스 센터 전용 생성부(시드 20261030)',dataSha:'54b4791fc68e'};
 /* ---------- 가상 데이터 생성 (시드 고정) ---------- */
 /* 파트너스 센터 예시 전용 생성부. 시드 20261030. 광고 성과 센터·통합 광고센터의 생성부와는 별개(협력사 판매 데이터라 같은 수치일 필요가 없음).
    호출 순서를 바꾸면 모든 수치가 달라지므로 생성 순서를 고치지 않는다. 숫자는 전부 가상이다. */
@@ -466,7 +466,9 @@ function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.i
 const R=rng(20261030);
 const ri=(a,b)=>a+Math.floor(R()*(b-a+1));
 const pick=a=>a[Math.floor(R()*a.length)];
-const DATA_MIN='2025-11-01', DATA_MAX='2026-10-29', BASE_DATE='2026-10-29';
+const DATA_MIN='2025-11-01', DATA_MAX='2026-11-30', BASE_DATE='2026-11-30';
+/* 2026-12-28(CR-074) 자료 끝을 2026-10-29에서 2026-11-30으로 늘렸다. 앞 363일은 원래 난수 순서 그대로(BASE0_MAX 까지), 늘린 32일은 별도 난수원으로 뒤에 붙여 앞의 수치가 바뀌지 않는다 */
+const BASE0_MAX='2026-10-29';
 const VENDOR={code:'P10342',name:'(주)한빛리빙',user:'HBL001',md:{code:'1203',name:'김도윤',team:'전자제품팀'},tel:'02-0000-0000, 0001'};
 const AGES=['20대이하','30~34세','35~39세','40~44세','45~49세','50~54세','55~59세','60세이상'];
 const AGES2=['25세미만','25~34세','35~44세','45~54세','55~64세','65세이상'];   /* 가망 고객 화면의 6구간 */
@@ -504,6 +506,7 @@ const dIso=d=>d.toISOString().slice(0,10);
 const addDays=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return dIso(d);};
 const dayDiff=(a,b)=>Math.round((new Date(b+'T00:00:00Z')-new Date(a+'T00:00:00Z'))/864e5);
 const DAYS=[];for(let d=DATA_MIN;d<=DATA_MAX;d=addDays(d,1))DAYS.push(d);
+const DAYS0=DAYS.filter(d=>d<=BASE0_MAX);
 /* 일자 × 상품 행. q 총주문수량, amt 총주문금액, cust 주문고객수, newc 첫주문 고객, cancelQ/cancelAmt 취소, retQ/retAmt 반품, m/pc/tv 채널별 수량,
    visits 유입(상세 조회), cart 장바구니 담은 고객, searchIn/searchOut 검색 유입(내부/외부), ages[8] 고객 연령 분포, male 남성 고객, inD/inA/inO 유입채널, odD/odA/odO 주문채널 */
 function multinom(n,w,rnd){rnd=rnd||R;const out=w.map(()=>0);const tot=w.reduce((a,b)=>a+b,0);for(let i=0;i<n;i++){let r=rnd()*tot,k=0;while(k<w.length-1&&(r-=w[k])>0)k++;out[k]++;}return out;}
@@ -533,7 +536,8 @@ function genDay(date,di,out,rnd,k){rnd=rnd||R;k=k===undefined?1:k;const rI=(a,b)
   });
 }
 const DAILY=[];
-DAYS.forEach((date,di)=>genDay(date,di,DAILY));
+DAYS0.forEach((date,di)=>genDay(date,di,DAILY));
+{const RX=rng(20261130);DAYS.slice(DAYS0.length).forEach((date,i)=>genDay(date,DAYS0.length+i,DAILY,RX));}
 /* 유입만 있고 주문이 없는 날도 있도록, 상품별 '유입 전용' 보정값(일자별 상수) */
 const VISIT_FLOOR={};PRODUCTS.forEach(p=>{VISIT_FLOOR[p.code]=Math.round(p.base*9+R()*10);});
 /* 검색어: 브랜드별 8개, 내부/외부 가중치. 일자별 검색량은 그 브랜드 상품 유입에 비례 */
@@ -544,15 +548,16 @@ const KEYWORDS=[];
 /* 고객불만(SR) 접수 */
 const SR_TYPES={'배송':['배송지연','오배송','파손'],'상품':['불량','상이','구성품 누락'],'반품/교환':['반품지연','교환요청'],'기타':['문의','가격']};
 const SRS=[];
-for(let i=0;i<160;i++){const t1=pick(Object.keys(SR_TYPES));SRS.push({date:pick(DAYS.filter(d=>d>='2026-04-01')),code:pick(PRODUCTS).code,t1,t2:pick(SR_TYPES[t1])});}
+for(let i=0;i<160;i++){const t1=pick(Object.keys(SR_TYPES));SRS.push({date:pick(DAYS0.filter(d=>d>='2026-04-01')),code:pick(PRODUCTS).code,t1,t2:pick(SR_TYPES[t1])});}
+{const RX=rng(20261201),pk=a=>a[Math.floor(RX()*a.length)],add=DAYS.slice(DAYS0.length);for(let i=0;i<24;i++){const t1=pk(Object.keys(SR_TYPES));SRS.push({date:pk(add),code:pk(PRODUCTS).code,t1,t2:pk(SR_TYPES[t1])});}}
 SRS.sort((a,b)=>a.date<b.date?-1:1);
 /* 전자계약·광고비·광고구좌 계약 */
 const CONTRACT_STATUS=['계약서 발송','계약완료','계약취소','반려'];
 const ECONTRACTS=[
-  {no:'202610PA61204',name:'상품광고 운영 위임 동의서',writer:'',date:'2026-10-21',status:'계약서 발송',org:'',channel:'인터넷'},
-  {no:'202610PA61198',name:'상품광고 이용계약서',writer:'',date:'2026-10-21',status:'계약서 발송',org:'',channel:'인터넷'},
-  {no:'202609C58120',name:'방송조건협약서(10/08 생활 특집)',writer:'전자제품팀 김도윤(1203)',date:'2026-09-30',status:'계약서 발송',org:'',channel:'TV'},
-  {no:'202609C57944',name:'방송조건협약서(09/15 주방 특집)',writer:'전자제품팀 김도윤(1203)',date:'2026-09-08',status:'계약완료',org:'',channel:'TV'},
+  {no:'202611PA61204',name:'상품광고 운영 위임 동의서',writer:'',date:'2026-11-18',status:'계약서 발송',org:'',channel:'인터넷'},
+  {no:'202611PA61198',name:'상품광고 이용계약서',writer:'',date:'2026-11-18',status:'계약서 발송',org:'',channel:'인터넷'},
+  {no:'202610C58120',name:'방송조건협약서(11/05 생활 특집)',writer:'전자제품팀 김도윤(1203)',date:'2026-10-28',status:'계약서 발송',org:'',channel:'TV'},
+  {no:'202610C57944',name:'방송조건협약서(10/13 주방 특집)',writer:'전자제품팀 김도윤(1203)',date:'2026-10-06',status:'계약완료',org:'',channel:'TV'},
   {no:'202607C51380',name:'위탁판매 데이터방송 조건협약서(데이터영역)',writer:'데이터방송팀 이서아(1271)',date:'2026-07-13',status:'계약완료',org:'202606C49807',channel:'T커머스'},
   {no:'202606C49807',name:'위탁판매 데이터방송 조건협약서',writer:'데이터방송팀 이서아(1271)',date:'2026-06-10',status:'계약완료',org:'',channel:'T커머스'},
   {no:'202605C47083',name:'업무 위임 계약서',writer:VENDOR.name,date:'2026-05-27',status:'계약취소',org:'',channel:'공통'},
@@ -562,20 +567,20 @@ const ECONTRACTS=[
 ];
 const AD_FORMS=['이메일','메인 배너','카테고리 배너','이벤트 존','팝업','제휴','기타'];
 const ADFEES=[
-  {no:'132418',name:'인터넷 광고계약서',date:'2026-10-27',status:'협력사 등록',approver:'',forms:['이벤트 존'],from:'2026-11-15',to:'2026-11-21',fee:1000000,type:'정액',tax:'',pay:'대금공제',count:7},
-  {no:'132416',name:'인터넷 광고계약서',date:'2026-10-24',status:'Hmall 상신',approver:'전자제품팀 김도윤',forms:['카테고리 배너'],from:'2026-11-08',to:'2026-11-14',fee:1800000,type:'정액',tax:'',pay:'대금공제',count:7},
-  {no:'132411',name:'인터넷 광고계약서',date:'2026-10-20',status:'Hmall 서명완료',approver:'전자제품팀 김도윤',forms:['메인 배너','팝업'],from:'2026-11-01',to:'2026-11-14',fee:3000000,type:'정액',tax:'2026-11-30',pay:'대금공제',count:14},
-  {no:'132402',name:'인터넷 광고계약서',date:'2026-09-02',status:'계약완료',approver:'전자제품팀 김도윤',forms:['카테고리 배너','이벤트 존'],from:'2026-09-15',to:'2026-10-08',fee:4500000,type:'정액',tax:'2026-10-31',pay:'대금공제',count:24},
+  {no:'132418',name:'인터넷 광고계약서',date:'2026-11-24',status:'협력사 등록',approver:'',forms:['이벤트 존'],from:'2026-12-13',to:'2026-12-19',fee:1000000,type:'정액',tax:'',pay:'대금공제',count:7},
+  {no:'132416',name:'인터넷 광고계약서',date:'2026-11-21',status:'Hmall 상신',approver:'전자제품팀 김도윤',forms:['카테고리 배너'],from:'2026-12-06',to:'2026-12-12',fee:1800000,type:'정액',tax:'',pay:'대금공제',count:7},
+  {no:'132411',name:'인터넷 광고계약서',date:'2026-11-17',status:'Hmall 서명완료',approver:'전자제품팀 김도윤',forms:['메인 배너','팝업'],from:'2026-11-29',to:'2026-12-12',fee:3000000,type:'정액',tax:'2026-12-31',pay:'대금공제',count:14},
+  {no:'132402',name:'인터넷 광고계약서',date:'2026-09-30',status:'계약완료',approver:'전자제품팀 김도윤',forms:['카테고리 배너','이벤트 존'],from:'2026-10-13',to:'2026-11-05',fee:4500000,type:'정액',tax:'2026-11-30',pay:'대금공제',count:24},
   {no:'132388',name:'인터넷 광고계약서',date:'2026-07-01',status:'계약완료',approver:'전자제품팀 김도윤',forms:['이메일'],from:'2026-07-07',to:'2026-07-20',fee:800000,type:'정액',tax:'2026-07-31',pay:'입금일 지정',count:2},
   {no:'132371',name:'인터넷 광고계약서',date:'2026-05-04',status:'협력사 반려',approver:'전자제품팀 김도윤',forms:['제휴'],from:'2026-05-10',to:'2026-05-24',fee:1200000,type:'정률',tax:'',pay:'대금공제',count:1},
   {no:'132355',name:'인터넷 광고계약서',date:'2026-03-10',status:'계약완료',approver:'전자제품팀 김도윤',forms:['팝업'],from:'2026-03-16',to:'2026-03-29',fee:1500000,type:'정액',tax:'2026-03-31',pay:'대금공제',count:14}
 ];
 const ADFEE_STATUS=['협력사 등록','Hmall 상신','Hmall 서명완료','계약완료','협력사 반려'];
 const ADSLOTS=[
-  {no:'202610DL0912',date:'2026-10-27',code:PRODUCTS[0].code,from:'2026-11-03',to:'2026-11-03',status:'승인대기',fee:200000},
-  {no:'202610DL0871',date:'2026-10-14',code:PRODUCTS[1].code,from:'2026-10-20',to:'2026-10-20',status:'승인',fee:200000},
-  {no:'202609DL0780',date:'2026-09-22',code:PRODUCTS[12].code,from:'2026-09-29',to:'2026-09-29',status:'승인',fee:200000},
-  {no:'202609DL0742',date:'2026-09-10',code:PRODUCTS[2].code,from:'2026-09-16',to:'2026-09-16',status:'반려',fee:200000,reason:'재고 부족'},
+  {no:'202611DL0912',date:'2026-11-24',code:PRODUCTS[0].code,from:'2026-12-01',to:'2026-12-01',status:'승인대기',fee:200000},
+  {no:'202611DL0871',date:'2026-11-11',code:PRODUCTS[1].code,from:'2026-11-17',to:'2026-11-17',status:'승인',fee:200000},
+  {no:'202610DL0780',date:'2026-10-20',code:PRODUCTS[12].code,from:'2026-10-27',to:'2026-10-27',status:'승인',fee:200000},
+  {no:'202610DL0742',date:'2026-10-08',code:PRODUCTS[2].code,from:'2026-10-14',to:'2026-10-14',status:'반려',fee:200000,reason:'재고 부족'},
   {no:'202608DL0690',date:'2026-08-18',code:PRODUCTS[24].code,from:'2026-08-25',to:'2026-08-25',status:'승인',fee:200000}
 ];
 /* 홈 대시보드 카드 수치(가상) */
@@ -588,13 +593,13 @@ const HOME_STATUS={
   extra:{title:'설치·수거 서비스',base:'',rows:[['서비스 신청',0],['서비스 진행',0],['서비스 완료',0],['배차 실패',0]]}
 };
 const NOTICES=[
-  {type:'일반',title:'수입 브랜드 판매 증빙서류 제출 의무화 시행의 건',date:'2026.10.21'},
-  {type:'일반',title:'협력사 연락처/직무 정보 최신화 안내',date:'2026.10.14'},
-  {type:'일반',title:'협력사 글로벌 진출 교육 세미나 안내',date:'2026.10.14'},
-  {type:'품질',title:'상품 Q&A 24시간 내 답변 규정 안내',date:'2026.10.07'},
-  {type:'품질',title:'10월 품질관리 점검 결과 공유',date:'2026.10.02'}
+  {type:'일반',title:'수입 브랜드 판매 증빙서류 제출 의무화 시행의 건',date:'2026.11.18'},
+  {type:'일반',title:'협력사 연락처/직무 정보 최신화 안내',date:'2026.11.11'},
+  {type:'일반',title:'협력사 글로벌 진출 교육 세미나 안내',date:'2026.11.11'},
+  {type:'품질',title:'상품 Q&A 24시간 내 답변 규정 안내',date:'2026.11.04'},
+  {type:'품질',title:'11월 품질관리 점검 결과 공유',date:'2026.11.02'}
 ];
-const SERVICE_EVAL={period:'2026. 09',rows:[['주문 이행률','98.2 %'],['출고일 준수율','97.5 %'],['품질 VOC 발생','0.4 %'],['고객 불만 처리율(당일)','91.0 %'],['상품 문의 처리율(당일)','88.0 %']]};
+const SERVICE_EVAL={period:'2026. 10',rows:[['주문 이행률','98.2 %'],['출고일 준수율','97.5 %'],['품질 VOC 발생','0.4 %'],['고객 불만 처리율(당일)','91.0 %'],['상품 문의 처리율(당일)','88.0 %']]};
 /* AI 데이터 분석(리뷰·VoC) 상품별 가상값 */
 const REVIEW_GROUPS=[['디자인','색상'],['디자인','크기'],['성능','내구성'],['성능','사용감'],['가격','가성비'],['배송','포장']];
 const REVIEWS={};
@@ -625,10 +630,10 @@ ECONTRACTS.forEach((c,i)=>{const n=c.name.includes('기본')||c.name.includes('�
 /* 프로모션 개별계약서(협력사 분담금이 있는 프로모션) */
 const PROMO_TYPES=['할인쿠폰','ARS할인','무이자할부','사은품','추가 구성품','가격할인'];
 const PROMOS=[];
-[['2026-10-28','2026-11-03','2026-11-09','미승인'],['2026-10-27','2026-11-01','2026-11-30','미승인'],['2026-10-24','2026-10-26','2026-10-27','미승인'],['2026-10-22','2026-10-25','2026-11-07','승인'],['2026-10-15','2026-10-18','2026-10-24','승인'],['2026-10-08','2026-10-10','2026-10-12','승인'],['2026-09-30','2026-10-03','2026-10-09','승인'],['2026-09-18','2026-09-22','2026-09-28','승인']].forEach(([reg,from,to,st],i)=>{
+[['2026-11-25','2026-12-01','2026-12-07','미승인'],['2026-11-24','2026-12-01','2026-12-31','미승인'],['2026-11-21','2026-11-23','2026-11-24','미승인'],['2026-11-19','2026-11-22','2026-12-05','승인'],['2026-11-12','2026-11-15','2026-11-21','승인'],['2026-11-05','2026-11-07','2026-11-09','승인'],['2026-10-28','2026-10-31','2026-11-06','승인'],['2026-10-16','2026-10-20','2026-10-26','승인']].forEach(([reg,from,to,st],i)=>{
   const t=PROMO_TYPES[i%PROMO_TYPES.length];const items=[PRODUCTS[(i*3)%12],PRODUCTS[(i*3+1)%12]].map(p=>p.code);
   const rate=t==='할인쿠폰'||t==='ARS할인'||t==='가격할인'?pick([5,7,10,15]):0;const share=pick([30,50,70,100]);const budget=ri(10,60)*100000;
-  PROMOS.push({no:String(999380-i*7),code:'R2610'+String(2614+i*31)+'WT'+String(90+i),name:(t==='무이자할부'?'무이자 할부 ':t==='사은품'?'구매 사은품 ':t==='추가 구성품'?'추가 구성품 증정 ':'파트너 '+t+' ')+['기획전','특가','이벤트'][i%3],type:t,reg,from:from+' 00:00:00',to:to+' 23:59:59',status:st,registrar:i%4===3?'전산실':'김도윤(1203)',items,rate,share,budget,shareAmt:Math.round(budget*share/100/1000)*1000});});
+  PROMOS.push({no:String(999380-i*7),code:'R2611'+String(2614+i*31)+'WT'+String(90+i),name:(t==='무이자할부'?'무이자 할부 ':t==='사은품'?'구매 사은품 ':t==='추가 구성품'?'추가 구성품 증정 ':'파트너 '+t+' ')+['기획전','특가','이벤트'][i%3],type:t,reg,from:from+' 00:00:00',to:to+' 23:59:59',status:st,registrar:i%4===3?'전산실':'김도윤(1203)',items,rate,share,budget,shareAmt:Math.round(budget*share/100/1000)*1000});});
 HOME_STATUS.sign.rows.splice(2,0,['프로모션 개별계약',PROMOS.filter(p=>p.status==='미승인').length]);
 /* 비교 분석: 같은 대분류의 익명 브랜드 풀(30개). 주문금액은 내 브랜드 대비 배수, 고객 특성은 고정 가상값 */
 const GRADES=['일반','우수','VIP','VVIP'];
@@ -677,12 +682,12 @@ const SCOPE_INFO={
   api:{title:'API 관리',desc:'표준 API 키 발급, 호출 로그.'}
 };
 
-const DEFAULTS={view:'bi',bt:'daily',st:'prod',it:'channel',date:BASE_DATE,period:'2026-10-02~2026-10-29',cmp:'2026-09-04~2026-10-01',cm:'prev',pa:-1,fa:-1,brand:'',net:true,pmode:'d',
+const DEFAULTS={view:'bi',bt:'daily',st:'prod',it:'channel',date:BASE_DATE,period:'2026-11-03~2026-11-30',cmp:'2026-10-06~2026-11-02',cm:'prev',pa:-1,fa:-1,brand:'',net:true,pmode:'d',
   navOff:false,bsel:'',age:-1,otype:'all',kwExt:true,kwIn:true,kwTop:10,cat1:'07:생활/건강',cat2:'0701:주방용품',ai:'',pbrand:'루미홈',
   ecMd:'',ecCh:'',ecSt:'',ecSel:'',afSt:'',afSel:'',asSel:'',
-  odMode:'day',op:'2026-09-29~2026-10-29',srMode:'week',sp:'2026-10-23~2026-10-29',srType:'',srCode:'',
-  bp:'2026-09~2026-10',bu:'qty',tp:'2026-05~2026-10',tc:'',tu:'qty',yp:'2026-08-29~2026-09-29',yc:'',
-  scope:'vendor',tip:'',cmpCat:'생활/건강',cmpCat2:'',cmpCh:'',cmpAge:'',cmpPrice:'',cb:'',pcat:-1,prSt:'',prSel:'',prp:'2026-09-15~2026-10-29',modal:''};
+  odMode:'day',op:'2026-10-31~2026-11-30',srMode:'week',sp:'2026-11-24~2026-11-30',srType:'',srCode:'',
+  bp:'2026-10~2026-11',bu:'qty',tp:'2026-06~2026-11',tc:'',tu:'qty',yp:'2026-09-30~2026-10-31',yc:'',
+  scope:'vendor',tip:'',cmpCat:'생활/건강',cmpCat2:'',cmpCh:'',cmpAge:'',cmpPrice:'',cb:'',pcat:-1,prSt:'',prSel:'',prp:'2026-10-13~2026-11-30',modal:''};
 DEFAULTS.tc=PRODUCTS[0].code; DEFAULTS.yc=PRODUCTS[0].code; DEFAULTS.ai=PRODUCTS[0].code;
 /* 왼쪽 메뉴 그룹은 처음에 전부 접힌다(2026-10-30 Master). 열린 화면 탭은 비즈니스 인사이트가 고정 첫 탭 */
 const state=Object.assign({},DEFAULTS,{tabs:['bi'],open:{}});
@@ -1207,7 +1212,7 @@ function renderAdslot(){const E=id=>document.getElementById(id);
   const nd=state.asDraft||{code:PRODUCTS[0].code,from:addDays(BASE_DATE,7)};
   E('asDetail').innerHTML=sel?`<div class="detail"><span class="k">계약No</span><span class="f">${sel.no}</span><span class="k">상품</span><span class="f">${sel.code} ${esc(PROD_BY[sel.code].name)}</span><span class="k">노출 구좌</span><span class="f">오늘의 특가</span><span class="k">노출기간</span><span class="f">${sel.from} ~ ${sel.to}</span><span class="k">광고비</span><span class="f">${fmt.n(sel.fee)}원 (일 단가)</span><span class="k">상태</span><span class="f">${sel.status}${sel.reason?' — '+esc(sel.reason):''}</span></div><div style="margin-top:10px"><button type="button" class="btn" data-as="">새 계약서 등록으로</button></div>`
     :`<div class="detail"><span class="k">상품코드</span><select class="sel" data-f="asCode">${PRODUCTS.map(p=>`<option value="${p.code}"${nd.code===p.code?' selected':''}>${p.code} ${esc(short(p.name,24))}</option>`).join('')}</select><span class="k">노출 구좌</span><span class="f">오늘의 특가 (데일리)</span><span class="k">노출일</span><span>${dateInp('asFrom',nd.from).replace('max="'+DATA_MAX+'"','max="2026-12-31"')}</span><span class="k">광고비</span><span class="f">200,000원 (일 단가, 부가세 별도)</span></div><div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn primary" data-asact="save">저장(승인 요청)</button></div><p class="small muted" style="margin:8px 0 0">저장하면 담당 MD가 내부 시스템에서 승인 또는 반려합니다. 승인되면 노출기간 동안 그 상품이 노출됩니다.</p>`;}
-function asSave(){const nd=state.asDraft||{code:PRODUCTS[0].code,from:addDays(BASE_DATE,7)};if(!isDate(nd.from)||nd.from<=BASE_DATE){toast('노출일은 오늘 이후여야 합니다.');return null;}const no='202610DL'+String(913+ADSLOTS.length).padStart(4,'0');const c={no,date:BASE_DATE,code:nd.code,from:nd.from,to:nd.from,status:'승인대기',fee:200000};ADSLOTS.unshift(c);state.asSel=no;state.asDraft=null;toast('계약서를 저장했습니다. 담당 MD 승인 대기');return c;}
+function asSave(){const nd=state.asDraft||{code:PRODUCTS[0].code,from:addDays(BASE_DATE,7)};if(!isDate(nd.from)||nd.from<=BASE_DATE){toast('노출일은 오늘 이후여야 합니다.');return null;}const no='202611DL'+String(913+ADSLOTS.length).padStart(4,'0');const c={no,date:BASE_DATE,code:nd.code,from:nd.from,to:nd.from,status:'승인대기',fee:200000};ADSLOTS.unshift(c);state.asSel=no;state.asDraft=null;toast('계약서를 저장했습니다. 담당 MD 승인 대기');return c;}
 
 /* ---------- 통계 ---------- */
 function odSeries(){if(state.odMode==='month'){const months=monthsBetween(state.op.length===15?state.op:(state.op.slice(0,7)+'~'+state.op.slice(11,18)));const mr=monthRange(months[0]+'~'+months[months.length-1]);return byMonth(rowsFor(mr),months).map(x=>({label:x.month,a:x.a}));}const r=range(state.op);return byDate(rowsFor(r),r).map(x=>({label:x.date,a:x.a}));}
@@ -1395,9 +1400,9 @@ function filterChange(el){const f=el.dataset.f;const v=el.value;const upd={};
     case 'prFrom':setRange('prp',v,null);break;case 'prTo':setRange('prp',null,v);break;case 'prSt':state.prSt=v;break;
     case 'ecMd':state.ecMd=v.trim();break;case 'ecCh':state.ecCh=v;break;case 'ecSt':state.ecSt=v;break;case 'afSt':state.afSt=v;break;case 'afMd':break;case 'asQ':state.asQ=v.trim();break;case 'asSt':state.asSt=v;break;
     case 'asCode':state.asDraft=Object.assign({code:PRODUCTS[0].code,from:addDays(BASE_DATE,7)},state.asDraft||{},{code:v});break;case 'asFrom':state.asDraft=Object.assign({code:PRODUCTS[0].code,from:addDays(BASE_DATE,7)},state.asDraft||{},{from:v});break;
-    case 'odMode':state.odMode=v;state.op=v==='month'?'2025-11~2026-10':DEFAULTS.op;break;case 'odFrom':setRange('op',v,null);break;case 'odTo':setRange('op',null,v);break;
+    case 'odMode':state.odMode=v;state.op=v==='month'?'2025-12~2026-11':DEFAULTS.op;break;case 'odFrom':setRange('op',v,null);break;case 'odTo':setRange('op',null,v);break;
     case 'odFromM':case 'odToM':{const m=state.op.split('~');const nm=f==='odFromM'?v+'~'+m[1]:m[0]+'~'+v;if(validMonths(nm))state.op=nm;else toast('월 범위가 올바르지 않습니다.');break;}
-    case 'srMode':state.srMode=v;state.sp=v==='week'?DEFAULTS.sp:'2026-10-01~2026-10-29';break;case 'srFrom':setRange('sp',v,null);break;case 'srTo':setRange('sp',null,v);break;case 'srType':state.srType=v;break;case 'srCode':state.srCode=v.trim();break;
+    case 'srMode':state.srMode=v;state.sp=v==='week'?DEFAULTS.sp:'2026-11-01~2026-11-30';break;case 'srFrom':setRange('sp',v,null);break;case 'srTo':setRange('sp',null,v);break;case 'srType':state.srType=v;break;case 'srCode':state.srCode=v.trim();break;
     case 'bsFrom':case 'bsTo':{const m=state.bp.split('~');const nm=f==='bsFrom'?v+'~'+m[1]:m[0]+'~'+v;if(validMonths(nm))state.bp=nm;else toast('월 범위가 올바르지 않습니다.');break;}case 'bu':state.bu=v;break;
     case 'tpFrom':case 'tpTo':{const m=state.tp.split('~');const nm=f==='tpFrom'?v+'~'+m[1]:m[0]+'~'+v;if(validMonths(nm))state.tp=nm;else toast('월 범위가 올바르지 않습니다.');break;}case 'tc':if(PROD_BY[v])state.tc=v;break;case 'tu':state.tu=v;break;
     case 'yFrom':setRange('yp',v,null);break;case 'yTo':setRange('yp',null,v);break;case 'yc':if(PROD_BY[v])state.yc=v;break;
@@ -1438,6 +1443,6 @@ window.addEventListener('hashchange',()=>{applyHash();openTab(state.view);render
 applyHash();openTab(state.view);
 render();})();
 </script>
-<!-- 공개용 게시본 v1.4 (2026-10-30) -->
+<!-- 공개용 게시본 v1.4 (2026-12-28) -->
 </body>
 </html>
