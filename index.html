@@ -646,7 +646,7 @@ body.lock{overflow:hidden}
           <dt>요일별 성과</dt><dd>광고 요약에서 고른 지표를 요일별로 보며, 값이 클수록 색이 진합니다(하루만 크게 튀어도 다른 날이 구분되도록 색은 제곱근 비율로 진해집니다). 62일 이하는 한 칸이 하루이고, 그보다 길면 월마다 요일별 하루 평균입니다. 맨 아래 줄은 선택 기간 전체의 요일 평균이고, ROAS는 전체 매출 합 ÷ 광고비 합입니다. 요일마다 집행한 구좌와 상품이 다르므로 요일 자체의 효과로 보지는 마세요. 일별 그래프의 옅은 세로 띠는 토·일요일이며 공휴일은 표시하지 않습니다.</dd>
           <dt>매출 증감 순위</dt><dd>전체 매출이 비교 기간보다 늘거나 준 광고 구좌(필터의 구좌 묶음 단위) 또는 MD를 금액 변화가 큰 순으로 각 5개까지 보입니다. 같은 상품이 여러 구좌에 노출되면 매출이 겹치므로 구좌별 증감을 더해도 전체 증감과 같지 않을 수 있습니다. 항목을 누르면 그 구좌나 MD로 좁힌 캠페인 목록이 열립니다.</dd>
           <dt>구좌 효율 지도</dt><dd>'광고 구좌 비교' 화면에서 구좌마다 광고비(가로), ROAS(세로), 전체 매출(원 넓이)을 한 번에 봅니다. 점선은 구좌 평균 광고비(광고비 합 ÷ 집행 구좌 수)와 전체 ROAS입니다. 값의 차이가 커서 두 축 모두 배수 간격(로그 눈금)을 씁니다. 광고비 또는 전체 매출이 0 이하인 구좌는 지도에서 빼고 표에만 보입니다. 이름은 겹치지 않는 구좌만 적으며, 나머지는 원에 마우스를 올리면 보입니다.</dd>
-          <dt>영업팀 효율 지도</dt><dd>'MD별 성과' 화면에서 팀마다 광고비·ROAS·전체 매출을 구좌 효율 지도와 같은 방식으로 봅니다. 팀을 누르거나 팀 필터를 고르면 그 팀의 MD 지도로 바뀌고, '전체 팀 보기'로 돌아옵니다. 모바일전략팀·프로모션팀·브랜드커뮤니케이션팀은 영업팀이 아니어서 팀 지도에서만 빼며, 표와 전체 합계에는 들어 있습니다. 점선은 지도에 보이는 팀(또는 MD)의 평균 광고비와, 필터에 맞는 실적 전체의 ROAS(요약의 ROAS와 같은 값)입니다.</dd>
+          <dt>영업팀 효율 지도</dt><dd>'MD별 성과' 화면에서 팀마다 광고비·ROAS·전체 매출을 구좌 효율 지도와 같은 방식으로 봅니다. 팀을 누르거나 팀 필터를 고르면 그 팀의 MD 지도로 바뀌고, '전체 팀 보기'로 돌아옵니다. 앱운영팀·행사기획팀·홍보팀은 영업팀이 아니어서 팀 지도에서만 빼며, 표와 전체 합계에는 들어 있습니다. 점선은 지도에 보이는 팀(또는 MD)의 평균 광고비와, 필터에 맞는 실적 전체의 ROAS(요약의 ROAS와 같은 값)입니다.</dd>
           <dt>표 안의 작은 막대</dt><dd>전체 매출 막대는 표에서 가장 큰 값을 기준으로 한 길이이며 진한 부분이 직접 매출입니다. ROAS 막대는 전체 ROAS의 2.5배에서 끝까지 차고, 세로선이 전체 ROAS입니다. 추이는 전체 매출의 흐름이며 줄마다 자기 최댓값에 맞춘 높이라 줄끼리 높이를 비교하지 않습니다. 0 이하인 값은 그리지 않습니다.</dd>
           <dt>캠페인 한눈에 보기</dt><dd>캠페인 목록과 같은 필터·검색어가 적용됩니다. ROAS 구간별 캠페인 수, 매출이 큰 구좌 영역 6개, 기간 안에 집행 중이던 캠페인 수(같은 캠페인은 구간마다 1건)를 보입니다. 영역끼리는 같은 매출이 겹칠 수 있어 더하지 않습니다.</dd>
           <dt>기간 바로 선택</dt><dd>필터의 이번 달·지난달·최근 7일·최근 31일·지난주(월~일) 버튼은 데이터 기준일(<span data-base></span>) 기준으로 시작일·종료일을 채웁니다. 고른 기간은 시작일·종료일로 고른 것과 같게 링크에 기록됩니다.</dd>
@@ -690,7 +690,7 @@ const APP={name:'광고 성과 센터',tag:'모바일 광고 구좌 성과 조�
 /* v2.8: 매일 바뀌는 값(기준일·범위·팀/MD/브랜드·실적)은 전부 DATA(data/ 폴더)에서 온다. 여기에 날짜나 실적을 적지 않는다. */
 function start(DATA){
 const META={baseDate:DATA.meta.base_date,dataKind:DATA.meta.mock?'가상 데이터':'실데이터',mock:DATA.meta.mock};
-const BU_ORDER=["MD전략Division", "패션사업부", "트렌드사업부", "뷰티사업부", "식품사업부", "리빙사업부", "라이프사업부", "영업전략담당", "미래성장추진담당"];
+const BU_ORDER=["제휴몰본부", "의류본부", "잡화스포츠본부", "화장품본부", "푸드본부", "홈라이프본부", "생활서비스본부", "영업지원본부", "신사업본부"];
 const TAB_ORDER=["팝업", "탭 광고", "현대홈쇼핑탭", "메시지", "검색 광고", "현대백화점탭", "카테고리", "라이브", "쇼라 방송 광고", "슬라이딩 배너"];
 const SLOTS=[
  {id:'pop_am',name:'팝업 (오전)',group:'팝업',tab:'팝업',rate:300,rateLabel:'300',unit:'12시간',unitDays:1,w:2,imp:[120000,180000],dur:[1,1]},
@@ -1353,8 +1353,8 @@ function mapData(all,rows){
 function slotMapData(list){
   const g=groupBy(list,c=>c.slot.id);return mapData(sum(list),SLOTS.filter(s=>g.has(s.id)).map(s=>({id:s.id,name:s.name,s,m:sum(g.get(s.id))})));
 }
-/* 영업팀 효율 지도(CR-054): 팀 필터가 없으면 팀, 있으면 그 팀의 MD. 영업 외 팀은 팀 지도에서만 뺀다(Master 결정 2026-12-22. 쇼핑라이브팀은 유지). 표와 합계에는 그대로 있다 */
-const NON_SALES=['모바일전략팀','프로모션팀','브랜드커뮤니케이션팀'];
+/* 영업팀 효율 지도(CR-054): 팀 필터가 없으면 팀, 있으면 그 팀의 MD. 영업 외 팀은 팀 지도에서만 뺀다(Master 결정 2026-12-22. 라이브방송팀은 유지). 표와 합계에는 그대로 있다 */
+const NON_SALES=['앱운영팀','행사기획팀','홍보팀'];
 function teamMapData(list){
   const g=groupBy(list,c=>state.team?c.md.code:c.md.team);
   return mapData(sum(list),[...g.entries()].filter(([k])=>state.team||!NON_SALES.includes(k)).map(([k,l])=>({id:k,name:state.team?k+' '+l[0].md.cat:k,m:sum(l)})));
@@ -1930,6 +1930,7 @@ function buildData(meta,files){
   const isDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')&&!isNaN(Date.parse(s));
   if(!meta||meta.contract_version!==CONTRACT)throw new Error(`데이터 형식 버전이 다릅니다(화면 ${CONTRACT}, 데이터 ${meta&&meta.contract_version})`);
   if(typeof meta.mock!=='boolean')throw new Error('meta.json: mock 값(true/false)이 없습니다');
+  if(meta.mock!==true)throw new Error('공개용 화면에는 실제 데이터를 연결할 수 없습니다. 작업용 정본을 사용하세요');
   if(!isDay(meta.data_min)||!isDay(meta.data_max)||meta.data_min>meta.data_max||meta.base_date!==meta.data_max)throw new Error('meta.json: 데이터 범위 또는 기준일이 올바르지 않습니다');
   const T={};Object.keys(COLS).forEach(k=>{T[k]=parseCSV(files[k],k);if(!meta.rows||meta.rows[k]!==T[k].length)throw new Error(`${k}: 건수가 맞지 않습니다(예정 ${meta.rows&&meta.rows[k]}, 실제 ${T[k].length})`);});
   const num=(v,w)=>{const n=v===''?0:Number(v);if(!Number.isFinite(n))throw new Error(`${w}: 숫자가 아닌 값(${v})`);return n;};
