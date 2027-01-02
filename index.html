@@ -1393,7 +1393,7 @@ function drawMap(boxId,D,unit,pick,note){
   const mx=D.pts[0].m.total,R=v=>Math.max(4,Math.sqrt(v/mx)*(sm?18:28));
   const P0=D.pts.map(r=>({r,cx:x(r.m.spend),cy:y(r.m.roas),rad:R(r.m.total)}));
   P0.forEach(p=>{
-    const r=p.r,hiR=r.m.roas>=D.all.roas,col='var(--s1)';   /* 전체 ROAS 미만은 색이 아니라 빈 원으로 구분 */
+    const r=p.r,hiR=r.m.roas>=D.all.roas,col=hiR?'var(--s1)':'var(--bad)';   /* 전체 ROAS 미만은 빨강 빈 원(CR-084) */
     const g=el('g',{class:'pt',tabindex:0,role:'button','data-pt':r.id,'aria-label':`${r.name}: 광고비 ${fmt.money(r.m.spend)}, ROAS ${fmt.pct(r.m.roas)}, 전체 매출 ${fmt.money(r.m.total)}`},svg);
     el('circle',{cx:p.cx.toFixed(1),cy:p.cy.toFixed(1),r:p.rad.toFixed(1),fill:col,'fill-opacity':hiR?.5:.06,stroke:col,'stroke-width':hiR?1.5:2},g);
     const html=()=>`<b>${esc(r.name)}</b><br>전체 매출 <b>${fmt.money(r.m.total)}</b><br>광고비 ${fmt.money(r.m.spend)} · ROAS ${fmt.pct(r.m.roas)}<br>캠페인 ${r.m.campaigns}건`;
@@ -1410,7 +1410,7 @@ function drawMap(boxId,D,unit,pick,note){
     if(c)put(p.r.name,c[0],c[1],c[2],{fill:'var(--ink)'});});
   box.appendChild(svg);
   const lg=document.createElement('div');lg.className='legend';
-  lg.innerHTML=`<span><i class="dot" style="background:var(--s1)"></i>전체 ROAS 이상</span><span><i class="dot" style="background:none;box-shadow:inset 0 0 0 2px var(--s1)"></i>전체 ROAS 미만</span><span>점선 = ${unit} 평균 광고비 ${fmt.money(D.avgSpend)}, 전체 ROAS ${fmt.pct(D.all.roas)}</span><span>눈금 간격은 배수 기준(로그 눈금)</span>${D.left?`<span>지도에서 뺀 ${unit} ${D.left}개(광고비 또는 전체 매출이 0 이하)</span>`:''}${note?`<span>${esc(note)}</span>`:''}`;
+  lg.innerHTML=`<span><i class="dot" style="background:var(--s1)"></i>전체 ROAS 이상</span><span><i class="dot" style="background:none;box-shadow:inset 0 0 0 2px var(--bad)"></i>전체 ROAS 미만</span><span>점선 = ${unit} 평균 광고비 ${fmt.money(D.avgSpend)}, 전체 ROAS ${fmt.pct(D.all.roas)}</span><span>눈금 간격은 배수 기준(로그 눈금)</span>${D.left?`<span>지도에서 뺀 ${unit} ${D.left}개(광고비 또는 전체 매출이 0 이하)</span>`:''}${note?`<span>${esc(note)}</span>`:''}`;
   box.appendChild(lg);
 }
 function pickTeam(t){state.team=t;state.md='';if(state.brand&&!MDS.some(m=>m.team===t&&m.brands.includes(state.brand)))state.brand='';state.cLimit=15;render();}
