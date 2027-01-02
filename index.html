@@ -13,8 +13,8 @@
   --bg:#f4f6f9; --surface:#ffffff; --surface-2:#f9fafc;
   --ink:#16181d; --ink-2:#4d535e; --muted:#656b77; --line:#e2e6ec; --line-2:#eef1f5;
   --accent:#2a78d6; --accent-ink:#1c62b5; --accent-fill:#226cc6; --accent-soft:#86b6ef; --accent-wash:rgba(42,120,214,.10);
-  --prev:#b9bcc4; --prev-ink:#686e79;
-  --good:#006300; --bad:#c93434; --warn:#b97500;
+  --prev:#8a909c; --prev-ink:#686e79;
+  --good:#0e7836; --bad:#c22f2f; --warn:#b97500;
   --focus:#2a78d6;
   color-scheme:light;
 }
@@ -23,8 +23,8 @@
     --bg:#0f1114; --surface:#1a1c21; --surface-2:#20232a;
     --ink:#f2f3f5; --ink-2:#c3c6cf; --muted:#9ba0ab; --line:#2a2e36; --line-2:#22262d;
     --accent:#3987e5; --accent-ink:#7db3f3; --accent-fill:#2a6cc0; --accent-soft:#184f95; --accent-wash:rgba(57,135,229,.16);
-    --prev:#5c6069; --prev-ink:#9a9ea8;
-    --good:#2fbf2f; --bad:#e66767; --warn:#e0a430;
+    --prev:#7b818d; --prev-ink:#9a9ea8;
+    --good:#26a65b; --bad:#f2625f; --warn:#e0a430;
     color-scheme:dark;
   }
 }
@@ -32,8 +32,8 @@
   --bg:#0f1114; --surface:#1a1c21; --surface-2:#20232a;
   --ink:#f2f3f5; --ink-2:#c3c6cf; --muted:#9ba0ab; --line:#2a2e36; --line-2:#22262d;
   --accent:#3987e5; --accent-ink:#7db3f3; --accent-fill:#2a6cc0; --accent-soft:#184f95; --accent-wash:rgba(57,135,229,.16);
-  --prev:#5c6069; --prev-ink:#9a9ea8;
-  --good:#2fbf2f; --bad:#e66767; --warn:#e0a430;
+  --prev:#7b818d; --prev-ink:#9a9ea8;
+  --good:#26a65b; --bad:#f2625f; --warn:#e0a430;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -261,9 +261,9 @@ tr.noexec td{color:var(--muted)}
 #fSlot:disabled{opacity:.45}
 @media (max-width:860px){.shot-detail{grid-template-columns:1fr}.shot-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.shot-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.shot-facts>div:nth-child(3){border-left:0}.shot-facts>div:nth-child(n+3){border-top:1px solid var(--line)}}
 /* v2.4 성과 시각화: 지표 함께 보기 · 광고비 집중 구좌 · 성과 변동 감지 · 기간 바로 선택 · 내려받기 · 합계 행 · 지표 도움말 */
-:root{--s1:#2a78d6;--s2:#eb6834;--s3:#4a3aa7;--s4:#1baf7a}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--s1:#3987e5;--s2:#d95926;--s3:#c04fc0;--s4:#199e70}}
-:root[data-theme="dark"]{--s1:#3987e5;--s2:#d95926;--s3:#c04fc0;--s4:#199e70}
+:root{--s1:#2a78d6;--s2:#eb6834;--s3:#2d225c;--s4:#b51f9e}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--s1:#3987e5;--s2:#d95926;--s3:#f2dc3c;--s4:#f59be6}}
+:root[data-theme="dark"]{--s1:#3987e5;--s2:#d95926;--s3:#f2dc3c;--s4:#f59be6}
 .btn.sm{padding:4px 10px;font-size:12px;border-radius:7px}
 .kp-card{padding:12px 16px 14px}
 .kp-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
@@ -346,8 +346,8 @@ table.heat tr.avg th,table.heat tr.avg td{font-weight:700;color:var(--ink)}
 .dr-trk{position:relative;height:14px}
 .dr-trk::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:var(--line)}
 .dr-trk span{position:absolute;top:0;height:14px;min-width:2px}
-.dr-trk .p{left:50%;background:var(--s1);border-radius:0 4px 4px 0}
-.dr-trk .m{right:50%;background:var(--s2);border-radius:4px 0 0 4px}
+.dr-trk .p{left:50%;background:var(--good);border-radius:0 4px 4px 0}
+.dr-trk .m{right:50%;background:var(--bad);border-radius:4px 0 0 4px}
 .dr-v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:650}
 #slotMap svg,#teamMap svg{display:block;width:100%;height:auto}
 #slotMap g.pt,#teamMap g.pt{cursor:pointer}
@@ -357,7 +357,7 @@ table.heat tr.avg th,table.heat tr.avg td{font-weight:700;color:var(--ink)}
 .cb{display:block;position:relative;height:4px;margin-top:4px;min-width:44px;background:var(--line-2);border-radius:2px}
 .cb i{position:absolute;left:0;top:0;height:4px;border-radius:2px;background:var(--accent-soft)}
 .cb i.d{background:var(--accent)}
-.cb i.hi{background:var(--s1)}.cb i.lo{background:var(--s2)}
+.cb i.hi{background:var(--s1)}.cb i.lo{background:var(--accent-soft)}
 .cb em{position:absolute;top:-2px;width:2px;height:8px;margin-left:-1px;background:var(--ink-2)}
 svg.ms{display:block;width:76px;height:20px}
 td.vz,th.vz{width:92px}
@@ -668,7 +668,7 @@ body.lock{overflow:hidden}
         </dl>
       </div>
     </section>
-    <div class="foot" id="appFoot">v3.0</div>
+    <div class="foot" id="appFoot">v3.1</div>
   </main>
 </div>
 <div class="modal" id="campModal" hidden><div class="modal-bg" data-mclose="1"></div>
@@ -686,7 +686,7 @@ body.lock{overflow:hidden}
 (function(){
 'use strict';
 /* ---------- 앱·기준 상수: 명칭·기준일·버전은 여기서만 바꾼다 (운영 시 meta.json 값으로 대체 예정) ---------- */
-const APP={name:'광고 성과 센터',tag:'모바일 광고 구좌 성과 조회',version:'v3.0',build:'2026-12-25'};
+const APP={name:'광고 성과 센터',tag:'모바일 광고 구좌 성과 조회',version:'v3.1',build:'2027-01-02'};
 /* v2.8: 매일 바뀌는 값(기준일·범위·팀/MD/브랜드·실적)은 전부 DATA(data/ 폴더)에서 온다. 여기에 날짜나 실적을 적지 않는다. */
 function start(DATA){
 const META={baseDate:DATA.meta.base_date,dataKind:DATA.meta.mock?'가상 데이터':'실데이터',mock:DATA.meta.mock};
@@ -968,10 +968,10 @@ const fmt={
   pct1:v=>(v*100).toFixed(1)+'%',
   signed:(v,f)=>(v>0?'+':v<0?'−':'')+f(Math.abs(v))
 };
-function deltaHTML(cur,prev,kind,neutral){
+function deltaHTML(cur,prev,kind){
   if(!prev){return `<span class="flat">${cmpShort()} 데이터 없음</span>`;}
   const d=cur-prev,p=d/prev,pt=prev>0&&p>=3?growthText(p):fmt.pct1(Math.abs(p));
-  const cls=neutral?'flat':(d>0?'up':d<0?'down':'flat');
+  const cls=d>0?'up':d<0?'down':'flat';   /* 색은 방향만 뜻한다(Design.md). 광고비도 같은 기준 */
   const arrow=d>0?'▲':d<0?'▼':'■';
   const amt=kind==='roas'?fmt.signed(d,x=>fmt.pct(x)):kind==='money'?fmt.signed(d,fmt.money):fmt.signed(d,fmt.cnt);
   const unit=kind==='roas'?'p':'';
@@ -1010,22 +1010,22 @@ function columnChart(container,title,unit,labels,cur,prev,f,opts){
   ttl.innerHTML=`<div><b>${esc(title)}</b> <span>${esc(unit)}</span></div>`;
   const tg=document.createElement('button');tg.type='button';tg.className='toggle';tg.textContent='표로 보기';
   tg.addEventListener('click',()=>{wrap.classList.toggle('table-mode');tg.textContent=wrap.classList.contains('table-mode')?'차트로 보기':'표로 보기';});
-  ttl.appendChild(tg);wrap.appendChild(ttl);
-  const W=560,H=210,L=52,Rr=10,T=14,B=28;const pw=W-L-Rr,ph=H-T-B;
+  ttl.appendChild(tg);wrap.appendChild(ttl);container.appendChild(wrap);
+  const W=Math.max(280,Math.round(wrap.clientWidth||560)),H=W<420?200:240,L=56,Rr=10,T=14,B=28;const pw=W-L-Rr,ph=H-T-B;
   const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':title+' 일별 추이'});
   const n=labels.length;const max=niceMax(Math.max(1,...cur,...prev));
   const band=pw/n, bw=Math.min(24,Math.max(2,band-2));
   const xc=i=>L+band*i+band/2, y=v=>T+ph-(v/max)*ph;
   labels.forEach((lb,i)=>{if(isWeekend(lb))el('rect',{x:(L+band*i).toFixed(1),y:T,width:band.toFixed(1),height:ph,fill:'var(--ink)','fill-opacity':.035},svg);});
   for(let k=0;k<=4;k++){const v=max*k/4,yy=y(v);el('line',{x1:L,x2:W-Rr,y1:yy,y2:yy,stroke:k?'var(--line-2)':'var(--line)','stroke-width':1},svg);
-    const t=el('text',{x:L-6,y:yy+4,'text-anchor':'end','font-size':10,fill:'var(--muted)'},svg);t.textContent=opts.tick?opts.tick(v):f(v);}
+    const t=el('text',{x:L-6,y:yy+4,'text-anchor':'end','font-size':11,fill:'var(--muted)'},svg);t.textContent=opts.tick?opts.tick(v):f(v);}
   const bars=[];
   cur.forEach((v,i)=>{const h=Math.max(0,T+ph-y(v));const x0=xc(i)-bw/2;const r=Math.min(4,h);
     const d=h<=0?'':`M${x0} ${T+ph} V${y(v)+r} Q${x0} ${y(v)} ${x0+r} ${y(v)} H${x0+bw-r} Q${x0+bw} ${y(v)} ${x0+bw} ${y(v)+r} V${T+ph} Z`;
     bars.push(el('path',{d,fill:'var(--accent)'},svg));});
-  if(prev.length){el('path',{d:prev.map((v,i)=>(i?'L':'M')+xc(i).toFixed(1)+' '+y(v).toFixed(1)).join(' '),fill:'none',stroke:'var(--prev)','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);}
-  const step=n>40?7:n>20?5:n>10?2:1;
-  labels.forEach((lb,i)=>{if(i%step)return;const t=el('text',{x:xc(i),y:H-9,'text-anchor':'middle','font-size':10,fill:'var(--muted)'},svg);t.textContent=lb;});
+  if(prev.length){const pd=prev.map((v,i)=>(i?'L':'M')+xc(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');[['var(--surface)',5],['var(--prev-ink)',2]].forEach(([c,w])=>el('path',{d:pd,fill:'none',stroke:c,'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round'},svg));}
+  const step=Math.max(n>40?7:n>20?5:n>10?2:1,Math.ceil(56/band));
+  labels.forEach((lb,i)=>{if(i%step)return;const t=el('text',{x:xc(i),y:H-9,'text-anchor':'middle','font-size':11,fill:'var(--muted)'},svg);t.textContent=lb;});
   const cross=el('line',{x1:0,x2:0,y1:T,y2:T+ph,stroke:'var(--muted)','stroke-width':1,opacity:0},svg);
   const hit=el('rect',{x:L,y:T,width:pw,height:ph,fill:'transparent'},svg);
   hit.addEventListener('pointermove',e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());
@@ -1038,7 +1038,6 @@ function columnChart(container,title,unit,labels,cur,prev,f,opts){
   const tbl=document.createElement('table');tbl.className='data';
   tbl.innerHTML=`<thead><tr><th>구간</th><th class="num">선택 기간</th><th class="num">${cmpWord()}</th></tr></thead><tbody>${labels.map((lb,i)=>`<tr><td>${esc(lb)}</td><td class="num">${esc(f(cur[i]))}</td><td class="num">${prev.length?esc(f(prev[i]||0)):'-'}</td></tr>`).join('')}</tbody>`;
   tw.appendChild(tbl);wrap.appendChild(tw);
-  container.appendChild(wrap);
 }
 
 /* ---------- 렌더 ---------- */
@@ -1083,7 +1082,7 @@ function renderKPIs(curList,prevList){
   const tiles=[
     {label:'전체 매출',v:fmt.money(c.total),d:deltaHTML(c.total,p.total,'money'),cur:ds.rows.map(r=>r.total),prev:dp.rows.map(r=>r.total)},
     {label:'직접 매출',v:fmt.money(c.direct),d:deltaHTML(c.direct,p.direct,'money'),cur:ds.rows.map(r=>r.direct),prev:dp.rows.map(r=>r.direct),extra:`직접 기여율 ${fmt.pct1(c.share)}`},
-    {label:'집행 광고비',v:fmt.money(c.spend),d:deltaHTML(c.spend,p.spend,'money',true),cur:ds.rows.map(r=>r.spend),prev:dp.rows.map(r=>r.spend)},
+    {label:'집행 광고비',v:fmt.money(c.spend),d:deltaHTML(c.spend,p.spend,'money'),cur:ds.rows.map(r=>r.spend),prev:dp.rows.map(r=>r.spend)},
     {label:'ROAS',v:fmt.pct(c.roas),d:deltaHTML(c.roas,p.roas,'roas'),cur:ds.rows.map(r=>r.roas),prev:dp.rows.map(r=>r.roas)},
     {label:'클릭수',v:fmt.cnt(c.clicks)+'건',d:deltaHTML(c.clicks,p.clicks,'cnt'),cur:ds.rows.map(r=>r.clicks),prev:dp.rows.map(r=>r.clicks),extra:`클릭당 ${fmt.won(c.cpc)}`}
   ];
@@ -1197,7 +1196,7 @@ function shotMetrics(c,p,days,list){
   return `<div class="shot-metrics">
     <div><span class="k">전체 매출</span><span class="v">${fmt.money(c.total)}</span><span class="d">${deltaHTML(c.total,p.total,'money')}</span>${miniCols(ts)}</div>
     <div><span class="k">직접 매출</span><span class="v">${fmt.money(c.direct)}</span><span class="d">${deltaHTML(c.direct,p.direct,'money')}</span>${miniCols(rowSeries(list,'direct'))}</div>
-    <div><span class="k">광고비</span><span class="v">${fmt.money(c.spend)}</span><span class="d">${deltaHTML(c.spend,p.spend,'money',true)}</span>${miniCols(ss)}</div>
+    <div><span class="k">광고비</span><span class="v">${fmt.money(c.spend)}</span><span class="d">${deltaHTML(c.spend,p.spend,'money')}</span>${miniCols(ss)}</div>
     <div><span class="k">ROAS</span><span class="v">${c.spend?fmt.pct(c.roas):'-'}</span><span class="d">${roasD==null?`<span class="flat">${cmpShort()} 데이터 없음</span>`:`<span class="${roasD>0?'up':roasD<0?'down':'flat'}">${roasD>0?'▲':roasD<0?'▼':'■'} ${fmt.pct(Math.abs(roasD))}p</span><span class="amt">${cmpShort()} ${fmt.pct(p.roas)}</span>`}</span>${miniCols(ts.map((v,i)=>ss[i]>0?v/ss[i]:0))}</div>
     <div><span class="k">캠페인 · 노출일</span><span class="v">${c.campaigns}건 · ${days}일</span><span class="d"><span class="flat">${cmpShort()} ${p.campaigns}건</span></span>${miniCols(activeSeries(list))}</div>
   </div>`;
@@ -1255,25 +1254,25 @@ function renderKp(ds,c){
     box.innerHTML=`<div class="tw"><table class="data"><thead><tr><th>구간</th>${ser.map(s=>`<th class="num">${esc(s.name)}</th><th class="num">지수</th>`).join('')}</tr></thead><tbody>${L.map((lb,i)=>`<tr><td>${esc(lb)}</td>${ser.map(s=>`<td class="num">${esc(kpFmt(s.k,s.vals[i]))}</td><td class="num flat">${Math.round(s.idx[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`+legend;
     return;
   }
-  const W=900,H=250,Lp=44,Rp=108,T=14,B=28,pw=W-Lp-Rp,ph=H-T-B;
+  const W=Math.max(280,Math.round(box.clientWidth||900)),sm=W<600,H=sm?240:320,Lp=40,Rp=sm?14:96,T=14,B=28,pw=W-Lp-Rp,ph=H-T-B;
   const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'지표 함께 보기: '+ser.map(s=>s.name).join(', ')+' (선택 기간 평균 = 100)'});
   const max=niceMax(Math.max(150,...ser.flatMap(s=>s.idx)));
   const xc=i=>Lp+(n<=1?pw/2:pw*i/(n-1)), y=v=>T+ph-(v/max)*ph;
   if(n>1)L.forEach((lb,i)=>{if(!isWeekend(lb))return;const h=pw/(n-1)/2,a=Math.max(Lp,xc(i)-h),b=Math.min(Lp+pw,xc(i)+h);el('rect',{x:a.toFixed(1),y:T,width:(b-a).toFixed(1),height:ph,fill:'var(--ink)','fill-opacity':.035},svg);});
   for(let k=0;k<=4;k++){const v=max*k/4,yy=y(v);el('line',{x1:Lp,x2:Lp+pw,y1:yy,y2:yy,stroke:k?'var(--line-2)':'var(--line)','stroke-width':1},svg);
-    const t=el('text',{x:Lp-6,y:yy+4,'text-anchor':'end','font-size':10,fill:'var(--muted)'},svg);t.textContent=String(Math.round(v));}
+    const t=el('text',{x:Lp-6,y:yy+4,'text-anchor':'end','font-size':11,fill:'var(--muted)'},svg);t.textContent=String(Math.round(v));}
   el('line',{x1:Lp,x2:Lp+pw,y1:y(100),y2:y(100),stroke:'var(--muted)','stroke-width':1,'stroke-dasharray':'4 4'},svg);   /* 평균 = 100 기준선(설명은 범례) */
   ser.forEach(s=>{
     el('path',{d:s.idx.map((v,i)=>(i?'L':'M')+xc(i).toFixed(1)+' '+y(v).toFixed(1)).join(' '),fill:'none',stroke:s.color,'stroke-width':2.5,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':s.dash||'none'},svg);
-    if(n<=31)s.idx.forEach((v,i)=>el('circle',{cx:xc(i).toFixed(1),cy:y(v).toFixed(1),r:4,fill:s.color,stroke:'var(--surface)','stroke-width':2},svg));
+    if(n<=31)s.idx.forEach((v,i)=>el('circle',{cx:xc(i).toFixed(1),cy:y(v).toFixed(1),r:sm?2.5:4,fill:s.color,stroke:'var(--surface)','stroke-width':2},svg));
   });
   /* 끝 지점 직접 라벨(겹치면 15px 간격으로 밀어내고, 그래프 아래로 넘치면 위로 올린다). 글자는 본문 색, 선 색은 옆의 선이 맡는다 */
   const ends=ser.map(s=>({s,y:y(s.idx[n-1]||0)})).sort((a,b)=>a.y-b.y),GAP=15;
   for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<GAP)ends[i].y=ends[i-1].y+GAP;
   if(ends.length&&ends[ends.length-1].y>T+ph){ends[ends.length-1].y=T+ph;for(let i=ends.length-2;i>=0;i--)if(ends[i+1].y-ends[i].y<GAP)ends[i].y=ends[i+1].y-GAP;}
-  ends.forEach(e=>{const t=el('text',{x:xc(n-1)+9,y:(e.y+4).toFixed(1),'font-size':11,fill:'var(--ink-2)'},svg);t.textContent=e.s.name;});
-  const step=n>40?7:n>20?5:n>10?2:1;
-  L.forEach((lb,i)=>{if(i!==n-1&&(i%step||xc(n-1)-xc(i)<52))return;const t=el('text',{x:xc(i).toFixed(1),y:H-9,'text-anchor':'middle','font-size':10,fill:'var(--muted)'},svg);t.textContent=lb;});
+  if(!sm)ends.forEach(e=>{const t=el('text',{x:xc(n-1)+9,y:(e.y+4).toFixed(1),'font-size':11,fill:'var(--ink-2)'},svg);t.textContent=e.s.name;});
+  const step=Math.max(n>40?7:n>20?5:n>10?2:1,n>1?Math.ceil(56/(pw/(n-1))):1);
+  L.forEach((lb,i)=>{if(i!==n-1&&(i%step||xc(n-1)-xc(i)<(sm?84:60)))return;const t=el('text',{x:xc(i).toFixed(1),y:H-9,'text-anchor':sm&&i===n-1&&n>1?'end':'middle','font-size':11,fill:'var(--muted)'},svg);t.textContent=lb;});
   const cross=el('line',{x1:0,x2:0,y1:T,y2:T+ph,stroke:'var(--muted)','stroke-width':1,opacity:0},svg);
   const hit=el('rect',{x:Lp,y:T,width:pw,height:ph,fill:'transparent'},svg);
   hit.addEventListener('pointermove',e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());
@@ -1342,7 +1341,7 @@ function renderDrivers(curList,prevList){
   const rows=driverRows(curList,prevList,by),up=rows.filter(r=>r.d>0),dn=rows.filter(r=>r.d<0).reverse();
   desc.textContent=`전체 매출을 ${cmpWord()}과 비교해 늘어난 ${DR_NAME[by]} ${up.length}개, 줄어든 ${DR_NAME[by]} ${dn.length}개 중 변화가 큰 순으로 각 ${DR_TOP}개까지 보입니다.${P.prev.from<DATA_MIN?` 비교 기간 중 ${DATA_MIN} 이전은 데이터가 없습니다.`:''} 누르면 캠페인 목록이 열립니다.`;
   const show=[...up.slice(0,DR_TOP),...dn.slice(0,DR_TOP)],mx=Math.max(1,...show.map(r=>Math.abs(r.d)));
-  box.innerHTML=!show.length?'<div class="an-empty">비교 기간과 차이가 없습니다.</div>':`<div class="dr-list">${show.map(r=>`<button type="button" class="dr-row" data-drv="${esc(r.k)}" title="${esc(`${r.k} · ${cmpWord()} ${fmt.money(r.p.total)} → 선택 기간 ${fmt.money(r.c.total)}`)}"><span class="nm">${esc(r.k)}${r.sub?` <small>${esc(r.sub)}</small>`:''}</span><span class="dr-trk"><span class="${r.d>0?'p':'m'}" style="width:${(Math.abs(r.d)/mx*50).toFixed(1)}%"></span></span><span class="dr-v">${fmt.signed(r.d,fmt.money)}</span></button>`).join('')}</div><div class="legend"><span><i class="rect" style="background:var(--s2)"></i>줄어든 금액</span><span><i class="rect" style="background:var(--s1)"></i>늘어난 금액</span></div>`;
+  box.innerHTML=!show.length?'<div class="an-empty">비교 기간과 차이가 없습니다.</div>':`<div class="dr-list">${show.map(r=>`<button type="button" class="dr-row" data-drv="${esc(r.k)}" title="${esc(`${r.k} · ${cmpWord()} ${fmt.money(r.p.total)} → 선택 기간 ${fmt.money(r.c.total)}`)}"><span class="nm">${esc(r.k)}${r.sub?` <small>${esc(r.sub)}</small>`:''}</span><span class="dr-trk"><span class="${r.d>0?'p':'m'}" style="width:${(Math.abs(r.d)/mx*50).toFixed(1)}%"></span></span><span class="dr-v">${fmt.signed(r.d,fmt.money)}</span></button>`).join('')}</div><div class="legend"><span><i class="rect" style="background:var(--bad)"></i>줄어든 금액</span><span><i class="rect" style="background:var(--good)"></i>늘어난 금액</span></div>`;
 }
 
 /* 구좌 효율 지도(CR-050): 가로 광고비 · 세로 ROAS(둘 다 로그 눈금) · 원 넓이 전체 매출. 기준선 = 구좌 평균 광고비, 전체 ROAS */
@@ -1394,9 +1393,9 @@ function drawMap(boxId,D,unit,pick,note){
   const mx=D.pts[0].m.total,R=v=>Math.max(4,Math.sqrt(v/mx)*(sm?18:28));
   const P0=D.pts.map(r=>({r,cx:x(r.m.spend),cy:y(r.m.roas),rad:R(r.m.total)}));
   P0.forEach(p=>{
-    const r=p.r,hiR=r.m.roas>=D.all.roas,col=hiR?'var(--s1)':'var(--s2)';
+    const r=p.r,hiR=r.m.roas>=D.all.roas,col='var(--s1)';   /* 전체 ROAS 미만은 색이 아니라 빈 원으로 구분 */
     const g=el('g',{class:'pt',tabindex:0,role:'button','data-pt':r.id,'aria-label':`${r.name}: 광고비 ${fmt.money(r.m.spend)}, ROAS ${fmt.pct(r.m.roas)}, 전체 매출 ${fmt.money(r.m.total)}`},svg);
-    el('circle',{cx:p.cx.toFixed(1),cy:p.cy.toFixed(1),r:p.rad.toFixed(1),fill:col,'fill-opacity':.5,stroke:col,'stroke-width':1.5},g);
+    el('circle',{cx:p.cx.toFixed(1),cy:p.cy.toFixed(1),r:p.rad.toFixed(1),fill:col,'fill-opacity':hiR?.5:.06,stroke:col,'stroke-width':hiR?1.5:2},g);
     const html=()=>`<b>${esc(r.name)}</b><br>전체 매출 <b>${fmt.money(r.m.total)}</b><br>광고비 ${fmt.money(r.m.spend)} · ROAS ${fmt.pct(r.m.roas)}<br>캠페인 ${r.m.campaigns}건`;
     g.addEventListener('pointermove',e=>showTip(html(),e.clientX,e.clientY));g.addEventListener('pointerleave',hideTip);
     g.addEventListener('focus',()=>{const b=g.getBoundingClientRect();showTip(html(),b.left+b.width/2,b.top);});g.addEventListener('blur',hideTip);
@@ -1411,7 +1410,7 @@ function drawMap(boxId,D,unit,pick,note){
     if(c)put(p.r.name,c[0],c[1],c[2],{fill:'var(--ink)'});});
   box.appendChild(svg);
   const lg=document.createElement('div');lg.className='legend';
-  lg.innerHTML=`<span><i class="dot" style="background:var(--s1)"></i>전체 ROAS 이상</span><span><i class="dot" style="background:var(--s2)"></i>전체 ROAS 미만</span><span>점선 = ${unit} 평균 광고비 ${fmt.money(D.avgSpend)}, 전체 ROAS ${fmt.pct(D.all.roas)}</span><span>눈금 간격은 배수 기준(로그 눈금)</span>${D.left?`<span>지도에서 뺀 ${unit} ${D.left}개(광고비 또는 전체 매출이 0 이하)</span>`:''}${note?`<span>${esc(note)}</span>`:''}`;
+  lg.innerHTML=`<span><i class="dot" style="background:var(--s1)"></i>전체 ROAS 이상</span><span><i class="dot" style="background:none;box-shadow:inset 0 0 0 2px var(--s1)"></i>전체 ROAS 미만</span><span>점선 = ${unit} 평균 광고비 ${fmt.money(D.avgSpend)}, 전체 ROAS ${fmt.pct(D.all.roas)}</span><span>눈금 간격은 배수 기준(로그 눈금)</span>${D.left?`<span>지도에서 뺀 ${unit} ${D.left}개(광고비 또는 전체 매출이 0 이하)</span>`:''}${note?`<span>${esc(note)}</span>`:''}`;
   box.appendChild(lg);
 }
 function pickTeam(t){state.team=t;state.md='';if(state.brand&&!MDS.some(m=>m.team===t&&m.brands.includes(state.brand)))state.brand='';state.cLimit=15;render();}
@@ -1444,12 +1443,12 @@ function miniCols(vals){
 function vizNote(base,trend){return `<span><i style="background:var(--accent)"></i>직접 매출</span><span><i style="background:var(--accent-soft)"></i>전체 매출</span>${base>0?`<span><i class="tk"></i>전체 ROAS ${fmt.pct(base)}</span>`:''}<span>추이 = ${trend} 전체 매출</span>`;}
 const RB=[[0,2,'~200'],[2,4,'~400'],[4,6,'~600'],[6,8,'~800'],[8,10,'~1,000'],[10,15,'~1,500'],[15,20,'~2,000'],[20,Infinity,'2,000~']];
 function roasBins(rows){return RB.map(([a,b])=>rows.filter(r=>r.s.spend>0&&(r.s.roas>=a||a===0)&&r.s.roas<b).length);}
-function renderCampViz(rows){
+function renderCampViz(rows,w0){
   const box=document.getElementById('campViz'),list=rows.map(r=>r.c);
   if(!rows.length){box.innerHTML='<div class="card an-empty">조건에 맞는 캠페인이 없습니다.</div>';return;}
-  const all=sum(list),W=340,H=150,T=16,B=22,ph=H-T-B;
+  const all=sum(list),W=w0||340,H=w0?170:150,T=16,B=22,ph=H-T-B;
   const cols=(vals,labs,tips,hot,num)=>{const n=vals.length,bw=W/n,w=Math.min(30,Math.max(1.5,bw*.78)),mx=Math.max(1,...vals);
-    return vals.map((v,i)=>{const h=v/mx*ph,x=i*bw+(bw-w)/2;return `<g><title>${esc(tips(i,v))}</title><rect x="${(i*bw).toFixed(1)}" y="${T}" width="${bw.toFixed(1)}" height="${ph}" fill="transparent"/><rect x="${x.toFixed(1)}" y="${(T+ph-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(3,w/3).toFixed(1)}" fill="var(${hot(i)?'--accent':'--accent-soft'})"/>${num?`<text x="${(i*bw+bw/2).toFixed(1)}" y="${(T+ph-h-4).toFixed(1)}" text-anchor="middle" font-size="10" fill="var(--ink-2)">${v}</text>`:''}${labs[i]?`<text x="${labs[i][1]==='middle'?(i*bw+bw/2).toFixed(1):labs[i][1]==='start'?0:W}" y="${H-6}" text-anchor="${labs[i][1]}" font-size="10" fill="var(--muted)">${esc(labs[i][0])}</text>`:''}</g>`;}).join('')+`<line x1="0" x2="${W}" y1="${T+ph}" y2="${T+ph}" stroke="var(--line)"/>`;};
+    return vals.map((v,i)=>{const h=v/mx*ph,x=i*bw+(bw-w)/2;return `<g><title>${esc(tips(i,v))}</title><rect x="${(i*bw).toFixed(1)}" y="${T}" width="${bw.toFixed(1)}" height="${ph}" fill="transparent"/><rect x="${x.toFixed(1)}" y="${(T+ph-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(3,w/3).toFixed(1)}" fill="var(${hot(i)?'--accent':'--accent-soft'})"/>${num?`<text x="${(i*bw+bw/2).toFixed(1)}" y="${(T+ph-h-4).toFixed(1)}" text-anchor="middle" font-size="11" fill="var(--ink-2)">${v}</text>`:''}${labs[i]?`<text x="${labs[i][1]==='middle'?(i*bw+bw/2).toFixed(1):labs[i][1]==='start'?0:W}" y="${H-6}" text-anchor="${labs[i][1]}" font-size="11" fill="var(--muted)">${esc(labs[i][0])}</text>`:''}</g>`;}).join('')+`<line x1="0" x2="${W}" y1="${T+ph}" y2="${T+ph}" stroke="var(--line)"/>`;};
   const svg=(t,b)=>`<svg class="cv" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t)}">${b}</svg>`;
   const bins=roasBins(rows),hotI=all.spend>0?RB.findIndex(([a,b])=>all.roas>=a&&all.roas<b):-1;
   const c1=`<div class="card"><h3>ROAS 구간별 캠페인 수</h3><div class="desc">${hotI>=0?`진한 막대 = 전체 ROAS ${fmt.pct(all.roas)}가 속한 구간`:'집행 광고비가 없습니다'} · 단위 %</div>${svg('ROAS 구간별 캠페인 수: '+bins.map((v,i)=>RB[i][2]+'% '+v+'건').join(', '),cols(bins,RB.map(b=>[b[2],'middle']),(i,v)=>`ROAS ${RB[i][2]}% · ${v}건`,i=>i===hotI,true))}</div>`;
@@ -1458,6 +1457,7 @@ function renderCampViz(rows){
   const ix=rsIndex(),act=activeSeries(list),n=act.length,pk=act.indexOf(Math.max(...act)),mid=Math.floor((n-1)/2);
   const c3=`<div class="card"><h3>${bucketWord(ix.b)} 집행 캠페인 수</h3><div class="desc">가장 많은 때는 ${esc(ix.lab[pk])}, ${act[pk]}건(진한 막대)</div>${svg(`${bucketWord(ix.b)} 집행 캠페인 수: 최대 ${act[pk]}건, 최소 ${Math.min(...act)}건`,cols(act,ix.lab.map((l,i)=>n===1?[l,'middle']:i===0?[l,'start']:i===n-1?[l,'end']:n>6&&i===mid?[l,'middle']:null),(i,v)=>`${ix.lab[i]} · ${v}건`,i=>i===pk,n<=10))}</div>`;
   box.innerHTML=c1+c2+c3;
+  if(!w0&&box.clientWidth){const g=box.querySelector('svg.cv'),w=g?Math.round(g.getBoundingClientRect().width):0;if(w>0&&w!==W)renderCampViz(rows,w);}
 }
 
 /* 광고비 집중 구좌: 광고비 상위 5개 구좌 묶음의 광고비 비중 · 전체 매출 비중 · ROAS(전체 대비 %p) */
@@ -1870,7 +1870,8 @@ document.getElementById('drList').addEventListener('click',e=>{
 });
 document.getElementById('teamBack').addEventListener('click',()=>{state.team='';state.md='';state.brand='';state.cLimit=15;render();});
 let mapT=0;
-window.addEventListener('resize',()=>{clearTimeout(mapT);mapT=setTimeout(()=>{if(state.view==='slot')renderSlotMap(rowsFor('cur'));if(state.view==='md')renderTeamMap(rowsFor('cur'));},150);});
+let mapW=window.innerWidth;
+window.addEventListener('resize',()=>{if(window.innerWidth===mapW)return;mapW=window.innerWidth;clearTimeout(mapT);mapT=setTimeout(()=>{if(state.view==='home'||state.view==='campaign')render();if(state.view==='slot')renderSlotMap(rowsFor('cur'));if(state.view==='md')renderTeamMap(rowsFor('cur'));},150);});
 
 /* v3.0 이벤트 */
 const keyGo=(el,sel,fn)=>{el.addEventListener('click',e=>{const t=pickBtn(e,sel);if(t)fn(t,e);});el.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=pickBtn(e,sel);if(!t||(e.target.closest('button')&&e.target.closest('button')!==t))return;if(t.tagName==='BUTTON')return;e.preventDefault();fn(t,e);});};
@@ -1975,6 +1976,6 @@ if(EMB){try{const d=JSON.parse(EMB);run(d.meta,d.files);}catch(e){loadFailed(e);
 else loadRemote().catch(loadFailed);
 })();
 </script>
-<!-- 공개용 게시본 v3.0 (2026-12-25) -->
+<!-- 공개용 게시본 v3.1 (2027-01-02) -->
 </body>
 </html>
