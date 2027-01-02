@@ -12,9 +12,9 @@
 :root{
   --bg:#f3f5f8; --surface:#ffffff; --surface-2:#f7f9fc; --surface-3:#eef2f7;
   --ink:#171a20; --ink-2:#4a515d; --muted:#626875; --line:#e1e5eb; --line-2:#edf0f4;
-  --accent:#1f5fd1; --accent-ink:#1f5fd1; --accent-fill:#1f5fd1; --accent-2:#6a4fe0; --accent-soft:#9ab9f0; --accent-wash:rgba(31,95,209,.10);
-  --bar:#cfd9ea; --bar-2:#1f5fd1; --line-chart:#e2792b;
-  --good:#0a7a2f; --bad:#b92a2a; --warn:#8a5600; --warn-wash:rgba(185,117,0,.12); --bad-wash:rgba(201,52,52,.10); --good-wash:rgba(10,122,47,.10);
+  --accent:#1f5fd1; --accent-ink:#1f5fd1; --accent-fill:#1f5fd1; --accent-2:#a3177e; --accent-soft:#9ab9f0; --accent-wash:rgba(31,95,209,.10);
+  --bar:#cfd9ea; --bar-2:#1f5fd1; --line-chart:#e2792b; --kp-3:#5b21b6;
+  --good:#0e7836; --bad:#c22f2f; --warn:#8a5600; --warn-wash:rgba(185,117,0,.12); --bad-wash:rgba(201,52,52,.10); --good-wash:rgba(10,122,47,.10);
   --nav-bg:#1b2330; --nav-ink:#c8d0dc; --nav-active:#2b3a52;
   --focus:#1f5fd1;
   color-scheme:light;
@@ -23,9 +23,9 @@
   :root:not([data-theme="light"]){
     --bg:#0f1114; --surface:#1a1c21; --surface-2:#20232a; --surface-3:#262a33;
     --ink:#f2f3f5; --ink-2:#c3c6cf; --muted:#a0a5b0; --line:#2a2e36; --line-2:#22262d;
-    --accent:#4f8ae8; --accent-ink:#8ab4f5; --accent-fill:#2d66c4; --accent-2:#9a86f0; --accent-soft:#2c4f88; --accent-wash:rgba(79,138,232,.16);
-    --bar:#3a4458; --bar-2:#4f8ae8; --line-chart:#f09a55;
-    --good:#2fbf2f; --bad:#e66767; --warn:#e0a430;
+    --accent:#4f8ae8; --accent-ink:#8ab4f5; --accent-fill:#2d66c4; --accent-2:#ff8fe8; --accent-soft:#2c4f88; --accent-wash:rgba(79,138,232,.16);
+    --bar:#3a4458; --bar-2:#4f8ae8; --line-chart:#f09a55; --kp-3:#ff8fe8;
+    --good:#26a65b; --bad:#f2625f; --warn:#e0a430;
     --nav-bg:#12161d; --nav-ink:#b9c1cd; --nav-active:#243044;
     color-scheme:dark;
   }
@@ -33,9 +33,9 @@
 :root[data-theme="dark"]{
   --bg:#0f1114; --surface:#1a1c21; --surface-2:#20232a; --surface-3:#262a33;
   --ink:#f2f3f5; --ink-2:#c3c6cf; --muted:#a0a5b0; --line:#2a2e36; --line-2:#22262d;
-  --accent:#4f8ae8; --accent-ink:#8ab4f5; --accent-fill:#2d66c4; --accent-2:#9a86f0; --accent-soft:#2c4f88; --accent-wash:rgba(79,138,232,.16);
-  --bar:#3a4458; --bar-2:#4f8ae8; --line-chart:#f09a55;
-  --good:#2fbf2f; --bad:#e66767; --warn:#e0a430;
+  --accent:#4f8ae8; --accent-ink:#8ab4f5; --accent-fill:#2d66c4; --accent-2:#ff8fe8; --accent-soft:#2c4f88; --accent-wash:rgba(79,138,232,.16);
+  --bar:#3a4458; --bar-2:#4f8ae8; --line-chart:#f09a55; --kp-3:#ff8fe8;
+  --good:#26a65b; --bad:#f2625f; --warn:#e0a430;
   --nav-bg:#12161d; --nav-ink:#b9c1cd; --nav-active:#243044;
   color-scheme:dark;
 }
@@ -52,6 +52,7 @@ a{color:var(--accent-ink)}
 :root{--navh:94px}
 .app{min-height:100vh}
 .nav{position:sticky;top:0;z-index:12;color:var(--nav-ink)}
+@media (min-width:861px){#view-home{padding-bottom:110px}}   /* v2.5: 마지막 구역도 바로가기로 상단까지 올라오게 */
 .nav button{border:0;background:none;color:inherit}
 .nav [hidden]{display:none!important}
 .nav-main{display:flex;align-items:center;gap:6px 16px;height:54px;padding:0 22px;background:var(--nav-bg)}
@@ -292,7 +293,7 @@ table.data td.wrap{white-space:normal;min-width:220px}
 .pill.hi{color:var(--good);border-color:transparent;background:var(--good-wash)}
 .pill.lo{color:var(--bad);border-color:transparent;background:var(--bad-wash)}
 .pill.goal1{color:var(--accent-ink);border-color:transparent;background:var(--accent-wash)}
-.pill.goal2{color:var(--accent-2);border-color:transparent;background:rgba(106,79,224,.12)}
+.pill.goal2{color:var(--accent-2);border-color:transparent;background:rgba(163,23,126,.12)}
 .tog{display:inline-block;width:34px;height:18px;border-radius:999px;background:var(--line);position:relative;border:0;padding:0;vertical-align:middle}
 .tog::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff}
 .tog[aria-checked="true"]{background:var(--good)}
@@ -363,7 +364,7 @@ table.data td.wrap{white-space:normal;min-width:220px}
 .guide dt{font-weight:700;color:var(--ink)}
 .guide dd{margin:0;color:var(--ink-2)}
 .guide .st{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:5px;vertical-align:middle;background:var(--surface-3);color:var(--ink-2)}
-.guide .st.same{background:var(--good-wash);color:var(--good)} .guide .st.diff{background:var(--warn-wash);color:var(--warn)} .guide .st.mock{background:rgba(106,79,224,.12);color:var(--accent-2)}
+.guide .st.same{background:var(--good-wash);color:var(--good)} .guide .st.diff{background:var(--warn-wash);color:var(--warn)} .guide .st.mock{background:rgba(163,23,126,.12);color:var(--accent-2)}
 .kv{display:grid;grid-template-columns:160px minmax(0,1fr);gap:6px 12px;font-size:12.5px}
 .kv dt{color:var(--muted);font-weight:600}.kv dd{margin:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:9px 14px;border-radius:999px;font-size:12.5px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:20;max-width:90vw}
@@ -745,7 +746,7 @@ table.data td.wrap{white-space:normal;min-width:220px}
 (function(){
 'use strict';
 /* ---------- 앱·기준 상수: 명칭·기준일·버전은 여기서만 바꾼다 ---------- */
-const APP={name:'통합 광고센터',tag:'광고센터 + 판매자 인사이트',version:'v2.4',build:'2026-12-28'};
+const APP={name:'통합 광고센터',tag:'광고센터 + 판매자 인사이트',version:'v2.5',build:'2027-01-02'};
 const META={baseDate:'2026-11-30',pipeline:'내부 집계',priceBook:'26.08 단가표',dataKind:'가상 데이터',mock:true,source:'광고 성과 센터 v2.3 생성부(시드 20261023)',dataSha:'8acd374094fe'};
 /* ---------- 가상 데이터 생성 (시드 고정) ---------- */
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
@@ -1295,10 +1296,9 @@ const fmt={
   pct2:v=>(v*100).toFixed(2)+'%',
   signed:(v,f)=>(v>0?'+':v<0?'−':'')+f(Math.abs(v))
 };
-function deltaHTML(cur,prev,kind,invert){
+function deltaHTML(cur,prev,kind){
   if(!prev){return `<span class="flat">${esc(P.prev.label)} 데이터 없음</span>`;}
-  const d=cur-prev,p=d/prev;const good=invert?d<0:d>0;
-  const cls=d===0?'flat':good?'up':'down';const arrow=d>0?'▲':d<0?'▼':'■';
+  const d=cur-prev,p=d/prev;const cls=d===0?'flat':d>0?'up':'down';   /* 색은 방향만 뜻한다(Design.md). 비용 지표도 같은 기준 */const arrow=d>0?'▲':d<0?'▼':'■';
   const amt=kind==='pct'?fmt.signed(d,x=>fmt.pct1(x))+'p':kind==='money'?fmt.signed(d,fmt.money):fmt.signed(d,fmt.cnt);
   return `<span class="${cls}">${arrow} ${fmt.pct1(Math.abs(p))}</span><span class="amt">${amt} vs ${esc(P.prev.label)}</span>`;
 }
@@ -1324,16 +1324,16 @@ function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v
 const SVG_ATTR='xmlns="http://www.w3.org/2000/svg"';
 /* 묶음 막대(왼쪽 축) + 선(오른쪽 축). bars/lines: [{name,values,color}] */
 function comboChart(box,labels,bars,lines,opts){
-  const W=900,H=opts.h||250,padL=58,padR=lines.length?66:14,padT=12,padB=28;
+  const W=Math.max(280,Math.round(box.clientWidth||900)),H=opts.h||(W<600?230:300),padL=58,padR=lines.length?66:14,padT=12,padB=28;
   const n=Math.max(labels.length,1),iw=(W-padL-padR)/n;
   const maxL=niceMax(Math.max(1,...bars.flatMap(s=>s.values)));const maxR=niceMax(Math.max(1,...lines.flatMap(s=>s.values)));
   const yL=v=>padT+(H-padT-padB)*(1-v/maxL),yR=v=>padT+(H-padT-padB)*(1-v/maxR);
   let s=`<svg ${SVG_ATTR} viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.aria||'차트')}">`;
-  for(let i=0;i<=4;i++){const v=maxL*i/4,y=yL(v);s+=`<line x1="${padL}" x2="${W-padR}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line-2)"/><text x="${padL-6}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--muted)">${esc(opts.fmtL(v))}</text>`;if(lines.length)s+=`<text x="${W-padR+6}" y="${(y+4).toFixed(1)}" font-size="10" fill="var(--muted)">${esc(opts.fmtR(maxR*i/4))}</text>`;}
+  for(let i=0;i<=4;i++){const v=maxL*i/4,y=yL(v);s+=`<line x1="${padL}" x2="${W-padR}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line-2)"/><text x="${padL-6}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--muted)">${esc(opts.fmtL(v))}</text>`;if(lines.length)s+=`<text x="${W-padR+6}" y="${(y+4).toFixed(1)}" font-size="11" fill="var(--muted)">${esc(opts.fmtR(maxR*i/4))}</text>`;}
   const bw=Math.max(2,(iw*0.7)/Math.max(1,bars.length));
   bars.forEach((sr,si)=>sr.values.forEach((v,i)=>{const x=padL+i*iw+iw*0.15+si*bw,y=yL(v);s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0,H-padB-y).toFixed(1)}" fill="${sr.color}" rx="1.5"/>`;}));
   lines.forEach(sr=>{const pts=sr.values.map((v,i)=>`${(padL+i*iw+iw/2).toFixed(1)},${yR(v).toFixed(1)}`).join(' ');s+=`<polyline points="${pts}" fill="none" stroke="${sr.color}" stroke-width="2"/>`;sr.values.forEach((v,i)=>{s+=`<circle cx="${(padL+i*iw+iw/2).toFixed(1)}" cy="${yR(v).toFixed(1)}" r="2.5" fill="${sr.color}"/>`;});});
-  const step=Math.ceil(n/12);labels.forEach((l,i)=>{if(i%step===0||i===n-1)s+=`<text x="${(padL+i*iw+iw/2).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--muted)">${esc(l)}</text>`;});
+  const lw=Math.max(...labels.map(l=>String(l).length),1)*6.5+8,step=Math.max(Math.ceil(n/12),Math.ceil(lw/iw));labels.forEach((l,i)=>{if((i%step===0&&(n-1-i)*iw>=lw)||i===n-1)s+=`<text x="${(padL+i*iw+iw/2).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--muted)">${esc(l)}</text>`;});
   s+='</svg>';box.innerHTML=s;
   box._chart={labels,bars,lines,padL,padR,W,iw,n,fmtL:opts.fmtL,fmtR:opts.fmtR};
   attachHover(box);
@@ -1346,11 +1346,11 @@ function attachHover(box){
 }
 /* 세로축 없는 겹침 선 그래프(지표마다 자기 최대값 기준 0~1로 정규화). 예시 광고센터 B의 성과지표 카드 방식 */
 function multiLine(box,labels,list,aria){
-  const W=900,H=230,padL=16,padR=16,padT=14,padB=28;const n=Math.max(labels.length,1),iw=(W-padL-padR)/n;
+  const W=Math.max(280,Math.round(box.clientWidth||900)),H=W<600?210:280,padL=16,padR=16,padT=14,padB=28;const n=Math.max(labels.length,1),iw=(W-padL-padR)/n;
   let s=`<svg ${SVG_ATTR} viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria||'성과지표 추이')}">`;
   for(let i=0;i<=4;i++){const y=(padT+(H-padT-padB)*i/4).toFixed(1);s+=`<line x1="${padL}" x2="${W-padR}" y1="${y}" y2="${y}" stroke="var(--line-2)" stroke-dasharray="3 3"/>`;}
   list.forEach(sr=>{const max=Math.max(1,...sr.values);const pts=sr.values.map((v,i)=>[(padL+i*iw+iw/2).toFixed(1),(padT+(H-padT-padB)*(1-v/max)).toFixed(1)]);s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${sr.color}" stroke-width="2.5"/>`;pts.forEach(p=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${sr.color}"/>`;});});
-  const step=Math.ceil(n/12);labels.forEach((l,i)=>{if(i%step===0||i===n-1)s+=`<text x="${(padL+i*iw+iw/2).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--muted)">${esc(l)}</text>`;});
+  const lw=Math.max(...labels.map(l=>String(l).length),1)*6.5+8,step=Math.max(Math.ceil(n/12),Math.ceil(lw/iw));labels.forEach((l,i)=>{if((i%step===0&&(n-1-i)*iw>=lw)||i===n-1)s+=`<text x="${(padL+i*iw+iw/2).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--muted)">${esc(l)}</text>`;});
   s+='</svg>';box.innerHTML=s;
   box._chart={labels,bars:[],lines:list,padL,padR,W,iw,n,fmtL:v=>v,fmtR:v=>fmt.cnt(v)};attachHover(box);
 }
@@ -1404,12 +1404,12 @@ const NOTICES=[
   ['안내','2026-11-10','구좌 위치가 궁금하면 오른쪽 위 \'광고 구좌 안내\'를 누르세요(새 창)']
 ];
 const KP_KEYS=['imp','clicks','orders','qty','direct','total','spend','newc'];
-const KP_COLORS=['#e8433a','#f0a21a','#2f8de4'];
+const KP_COLORS=['#2f8de4','#f0a21a','var(--kp-3)'];   /* 파랑·노랑·진한 보라(어두운 화면은 분홍). 증감의 초록·빨강과 겹치지 않게 한다(Design_통합광고센터.md) */
 const KP_NAME=k=>({imp:'총 노출수',clicks:'총 클릭수',orders:'총 전환수(주문)',qty:'총 전환 판매수',direct:'총 광고 전환 매출',total:'총 전체 매출',spend:'총 집행 광고비',newc:'총 신규 구매 고객'})[k]||LABEL[k];
 function renderKpi(list,S,SP){
   const ser=series(list,P.cur);
   document.getElementById('kpRange').textContent=`${P.cur.from} ~ ${P.cur.to} · ${ser.bucket==='d'?'일별':'주별'} · 비교 ${P.prev.label}`;
-  document.getElementById('kpCards').innerHTML=state.kp.map((k,i)=>`<div class="tile" style="border-top:3px solid ${KP_COLORS[i]}"><div class="label"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${KP_COLORS[i]}"></i><select data-kp="${i}" aria-label="지표 선택" style="background:transparent;border:0;font-weight:600;color:var(--ink-2);padding:0">${KP_KEYS.map(x=>`<option value="${x}" ${x===k?'selected':''}>${KP_NAME(x)}</option>`).join('')}</select></div><div class="value" style="color:${KP_COLORS[i]}">${M(k,S[k])}</div><div class="delta">${deltaHTML(S[k],SP[k],['total','direct','spend'].includes(k)?'money':'cnt')}</div></div>`).join('');
+  document.getElementById('kpCards').innerHTML=state.kp.map((k,i)=>`<div class="tile" style="border-top:3px solid ${KP_COLORS[i]}"><div class="label"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${KP_COLORS[i]}"></i><select data-kp="${i}" aria-label="지표 선택" style="background:transparent;border:0;font-weight:600;color:var(--ink-2);padding:0">${KP_KEYS.map(x=>`<option value="${x}" ${x===k?'selected':''}>${KP_NAME(x)}</option>`).join('')}</select></div><div class="value">${M(k,S[k])}</div><div class="delta">${deltaHTML(S[k],SP[k],['total','direct','spend'].includes(k)?'money':'cnt')}</div></div>`).join('');
   multiLine(document.getElementById('kpChart'),ser.labels,state.kp.map((k,i)=>({name:KP_NAME(k),values:ser.rows.map(r=>r[k]),color:KP_COLORS[i],fmt:v=>M(k,v)})),'광고 성과지표 추이');
   state._kp={header:['date',...state.kp.map(KP_NAME)],rows:ser.rows.map((r,i)=>[ser.bucket==='d'?addDays(P.cur.from,i):ser.labels[i],...state.kp.map(k=>Math.round(r[k]))]),period:`조회기간 : ${P.cur.from}~${P.cur.to}`};
 }
@@ -1428,7 +1428,7 @@ function renderHome(){
   setTabs('anTabs','an',state.anTab);const an=state.anTab==='imp'?anI:anC;const anName=state.anTab==='imp'?'노출수':'클릭수';
   document.getElementById('anList').innerHTML=an.length?an.slice(0,8).map(a=>`<div class="actrow"><span class="pill ${a.ch<0?'sev':'hi'}">${a.ch<0?'감소':'증가'}</span><span class="t">${esc(a.c.name)}<span class="r">${anName} <b class="${a.ch<0?'down':'up'}">전주 같은 요일 대비 ${fmt.pct1(Math.abs(a.ch))} ${a.ch<0?'감소':'증가'}</b> (${fmt.cnt(a.vb)} → ${fmt.cnt(a.va)})</span></span><button type="button" class="btn small" data-go="campaign" data-goal="${a.c.goal}" data-q="${esc(a.c.id)}">캠페인 관리</button></div>`).join(''):'<div class="empty">기준일에 전주 같은 요일 대비 ±50% 넘게 바뀐 캠페인이 없습니다.</div>';
   const fo=focusRows(list);
-  document.getElementById('focusTable').innerHTML=fo.rows.length?`<table class="data"><thead><tr><th>캠페인 이름</th><th class="num">총비용</th><th class="num">평균 대비 지출</th><th class="num">전환율</th><th class="num">광고수익률</th></tr></thead><tbody>${fo.rows.map(({c,s,over},i)=>`<tr><td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${KP_COLORS[i]};margin-right:6px"></span>${campName(c)}</td>${td(fmt.won(s.spend),1)}${td(`<b class="${over>0?'down':'up'}">${fmt.signed(over,v=>fmt.pct(v))}</b>`,1)}${td(fmt.pct1(s.cvr),1)}${td(fmt.pct(s.roas),1)}</tr>`).join('')}</tbody></table><div class="desc" style="margin-top:6px">평균 = 선택 기간 캠페인 ${list.length}건의 캠페인당 집행 광고비 ${fmt.won(fo.avg)}</div>`:'<div class="empty">선택 기간에 집행한 캠페인이 없습니다.</div>';
+  document.getElementById('focusTable').innerHTML=fo.rows.length?`<table class="data"><thead><tr><th>캠페인 이름</th><th class="num">총비용</th><th class="num">평균 대비 지출</th><th class="num">전환율</th><th class="num">광고수익률</th></tr></thead><tbody>${fo.rows.map(({c,s,over},i)=>`<tr><td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${KP_COLORS[i]};margin-right:6px"></span>${campName(c)}</td>${td(fmt.won(s.spend),1)}${td(`<b class="${over>0?'up':over<0?'down':'flat'}">${fmt.signed(over,v=>fmt.pct(v))}</b>`,1)}${td(fmt.pct1(s.cvr),1)}${td(fmt.pct(s.roas),1)}</tr>`).join('')}</tbody></table><div class="desc" style="margin-top:6px">평균 = 선택 기간 캠페인 ${list.length}건의 캠페인당 집행 광고비 ${fmt.won(fo.avg)}</div>`:'<div class="empty">선택 기간에 집행한 캠페인이 없습니다.</div>';
   const alerts=alertItems();document.getElementById('nAlert').textContent=`(${alerts.length})`;
   const A=actionItems();
   document.getElementById('nSev').textContent=A.sev;document.getElementById('nWarn').textContent=A.warn;
@@ -1500,7 +1500,7 @@ function renderShot(){
   document.getElementById('shotGroups').innerHTML=SHOT_GROUPS.map(x=>`<button type="button" data-shot="${esc(x.fams[0].slots[0])}" aria-pressed="${x===g}"><b>${esc(x.name)}</b><small>${esc(x.sub)}</small></button>`).join('');
   document.getElementById('shotFams').innerHTML=g.fams.map(x=>`<button type="button" class="shot-chip" data-shot="${esc(x.slots[0])}" aria-pressed="${x===f}"><i>${esc(x.code)}</i>${esc(x.name)}</button>`).join('');
   const vars=f.slots.map(id=>Object.assign({s:SLOT_BY_ID[id],sh:SHOTS[id]},stat(id))),mx=Math.max(0,...vars.map(v=>v.c.total)),pw=v=>(v/mx*100).toFixed(1);
-  const ser=me.list.length?series(me.list,P.cur):null,tile=(k,kind,inv)=>`<div><span class="k">${LABEL[k]}</span><span class="v">${k==='roas'&&!c.spend?'광고비 없음':M(k,c[k])}</span><span class="d">${k==='roas'&&!(c.spend&&p.spend)?`<span class="flat">${esc(P.prev.label)} 데이터 없음</span>`:deltaHTML(c[k],p[k],kind,inv)}</span>${shotBars(ser.rows.map(r=>r[k]))}</div>`;
+  const ser=me.list.length?series(me.list,P.cur):null,tile=(k,kind)=>`<div><span class="k">${LABEL[k]}</span><span class="v">${k==='roas'&&!c.spend?'광고비 없음':M(k,c[k])}</span><span class="d">${k==='roas'&&!(c.spend&&p.spend)?`<span class="flat">${esc(P.prev.label)} 데이터 없음</span>`:deltaHTML(c[k],p[k],kind)}</span>${shotBars(ser.rows.map(r=>r[k]))}</div>`;
   document.getElementById('shotDetail').innerHTML=`<div class="shot-left"><div class="shot-fig${z.join()==='0,0,100,100'?' whole':''}"><img alt="${esc(s.name)} 화면 예시" src="data:image/jpeg;base64,${SHOT_IMG[sh.img]}"><span class="shot-zone" style="left:${z[0]}%;top:${z[1]}%;width:${z[2]}%;height:${z[3]}%"></span></div><div class="shot-cap">${esc(sh.pos)}</div></div>
   <div class="shot-right">
     <div class="shot-head"><span class="shot-code">${esc(f.code)}</span><div><div class="shot-crumb">${esc(g.name)}</div><h3>${esc(f.full)}${sh.vLabel?` <span class="shot-v">${esc(sh.vLabel)}</span>`:''}</h3><div class="shot-desc">${esc(sh.desc)}</div></div></div>
@@ -1509,7 +1509,7 @@ function renderShot(){
     <div class="shot-facts"><div><span class="k">단가</span><span class="v">${esc(s.rateLabel)}만원 / ${esc(s.unit)}</span></div><div><span class="k">노출 기간</span><span class="v">${esc(sh.period)}</span></div><div><span class="k">구좌 수</span><span class="v">${esc(sh.count)}</span></div><div><span class="k">위치</span><span class="v">${esc(sh.pos)}</span></div></div>
     ${sh.note?`<div class="shot-note">※ ${esc(sh.note)}</div>`:''}
     <div class="shot-sub">선택 기간 성과 <span class="hint">${esc(state.brand||'광고주 전체')} · ${esc(describeRange(P.cur))} · ${esc(P.prev.label)} 대비${ser?` · 작은 막대 = ${ser.bucket==='d'?'일별':'주별'} 추이`:''}</span></div>
-    ${c.campaigns?`<div class="shot-metrics">${tile('total','money')}${tile('direct','money')}${tile('spend','money',true)}${tile('roas','pct')}<div><span class="k">캠페인 · 노출일</span><span class="v">${c.campaigns}건 · ${c.days}일</span><span class="d"><span class="flat">${esc(P.prev.label)} ${p.campaigns}건</span></span>${shotBars(ser.rows.map(r=>r.days))}</div></div>
+    ${c.campaigns?`<div class="shot-metrics">${tile('total','money')}${tile('direct','money')}${tile('spend','money')}${tile('roas','pct')}<div><span class="k">캠페인 · 노출일</span><span class="v">${c.campaigns}건 · ${c.days}일</span><span class="d"><span class="flat">${esc(P.prev.label)} ${p.campaigns}건</span></span>${shotBars(ser.rows.map(r=>r.days))}</div></div>
     <div><button type="button" class="btn small" data-shotcamp="${esc(s.id)}">이 구좌의 캠페인 보기 ›</button></div>`:`<div class="shot-metrics empty"><span class="pill off">집행 없음</span>${p.campaigns?`<span class="flat">${esc(P.prev.label)} ${p.campaigns}건 · ${fmt.money(p.total)}</span>`:''}</div>`}
   </div>`;
 }
@@ -1585,7 +1585,7 @@ function renderAuto(){
     tile('광고수익률',fmt.pct2(S.roas),`${deltaHTML(S.roas,SP.roas,'pct')}<span class="goal">전체 매출 기준 ${fmt.pct(S.roasTotal)}</span>`,'','광고 전환 매출 ÷ 집행 광고비')
   ].join(''):[
     tile('신규 구매 고객 수',fmt.cnt(S.newc)+'<small>명</small>',deltaHTML(S.newc,SP.newc,'cnt'),'','최근 1년 미구매 고객 중 광고로 첫 구매(가상)'),
-    tile('신규 구매 고객당 비용',S.newc?fmt.won(S.cpa):'—',S.newc&&SP.newc?deltaHTML(S.cpa,SP.cpa,'cnt',true):'','','집행 광고비 ÷ 신규 구매 고객 수'),
+    tile('신규 구매 고객당 비용',S.newc?fmt.won(S.cpa):'—',S.newc&&SP.newc?deltaHTML(S.cpa,SP.cpa,'cnt'):'','','집행 광고비 ÷ 신규 구매 고객 수'),
     tile('첫구매를 통한 광고 전환 매출(a)',fmt.money(S.firstRev),deltaHTML(S.firstRev,SP.firstRev,'money'),''),
     tile('첫구매를 통한 광고수익률',fmt.pct2(S.firstRoas),deltaHTML(S.firstRoas,SP.firstRoas,'pct'),''),
     tile('신규 구매 고객 중 재구매 고객 수',fmt.cnt(S.rep)+'<small>명</small>',`<span class="goal">재구매율 ${fmt.pct1(S.repRate)}</span>`,''),
@@ -1743,7 +1743,7 @@ function renderCampaign(){
   const set=state.kpiSet[goal];
   const prevV=k=>k==='spendAll'?sum(rowsFor(P.prev)).spend:SP[k];const curV=k=>k==='spendAll'?SA.spend:S[k];
   const kind=k=>['roas','cvr','ctr','firstRoas'].includes(k)?'pct':['spend','spendAll','direct','total','firstRev','repRev','allRev','cpc','cpa'].includes(k)?'money':'cnt';
-  document.getElementById('cKpis').innerHTML=set.map(k=>`<div class="tile"><button type="button" class="more" data-kpidel="${k}" style="position:absolute;right:10px;top:8px;color:var(--muted)" aria-label="${esc(KPI_DEFS[k])} 지표 빼기">×</button><div class="label">${esc(KPI_DEFS[k])}${KPI_HELP[k]?`<span class="q" title="${esc(KPI_HELP[k])}">?</span>`:''}</div><div class="value">${kpiValue(k,S,SA)}</div><div class="delta">${deltaHTML(curV(k),prevV(k),kind(k),k==='cpa'||k==='cpc')}</div></div>`).join('')+`<button type="button" class="tile" id="kpiAddBtn" data-kpiadd style="border-style:dashed;color:var(--accent-ink);font-weight:600;cursor:pointer">+ 지표 추가</button>`;
+  document.getElementById('cKpis').innerHTML=set.map(k=>`<div class="tile"><button type="button" class="more" data-kpidel="${k}" style="position:absolute;right:10px;top:8px;color:var(--muted)" aria-label="${esc(KPI_DEFS[k])} 지표 빼기">×</button><div class="label">${esc(KPI_DEFS[k])}${KPI_HELP[k]?`<span class="q" title="${esc(KPI_HELP[k])}">?</span>`:''}</div><div class="value">${kpiValue(k,S,SA)}</div><div class="delta">${deltaHTML(curV(k),prevV(k),kind(k))}</div></div>`).join('')+`<button type="button" class="tile" id="kpiAddBtn" data-kpiadd style="border-style:dashed;color:var(--accent-ink);font-weight:600;cursor:pointer">+ 지표 추가</button>`;
   const pop=document.getElementById('cKpiPop');pop.hidden=!state.kpiOpen;
   if(state.kpiOpen)pop.innerHTML=`<h4>지표 설정 <span class="muted" style="font-weight:400">— 표시할 지표를 고르세요 (${set.length}개 선택)</span></h4><div class="checks">${Object.keys(KPI_DEFS).filter(k=>goal==='newc'||!['newc','cpa','firstRev','firstRoas','rep','repRev','allRev'].includes(k)).map(k=>`<label><input type="checkbox" data-kpick="${k}" ${set.includes(k)?'checked':''}>${esc(KPI_DEFS[k])}</label>`).join('')}</div><div style="margin-top:8px;display:flex;gap:6px"><button type="button" class="btn small" data-kpireset>기본값</button><button type="button" class="btn small primary" data-kpiclose>닫기</button></div>`;
   const ser=series(list,P.cur);const gx=state.gx,gy=state.gy;
@@ -2244,6 +2244,8 @@ on('goalPick','click','button[data-cgoal]',t=>{state.createGoal=t.dataset.cgoal;
 on('periodBar','click','button[data-preset]',t=>{state.period=t.dataset.preset;state.page=1;render();});
 document.getElementById('fApply').addEventListener('click',()=>{const f=document.getElementById('fFrom').value,t=document.getElementById('fTo').value;const p=canonPeriod(f,t);if(validPeriod(p)){state.period=p;state.page=1;render();}else toast(`기간은 ${DATA_MIN} ~ ${DATA_MAX} 안에서 시작일 ≤ 종료일로 고르세요`);});
 document.getElementById('fBrand').addEventListener('change',e=>{state.brand=e.target.value;state.page=1;state.pSel.clear();state.camp='';state.hCamp='';state.bCamp='';state.mCamp='';state.sbOpen=false;state.ruLogId=0;state.slOpen='';render();});
+/* 폭이 바뀌면 그래프를 새 너비로 다시 그린다(휴대폰 주소창 때문에 높이만 바뀐 경우는 제외) */
+let rzT=0,rzW=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===rzW)return;rzW=window.innerWidth;clearTimeout(rzT);rzT=setTimeout(()=>render(),150);});
 document.getElementById('btnTheme').addEventListener('click',()=>{const r=document.documentElement;const dark=r.getAttribute('data-theme')==='dark';r.setAttribute('data-theme',dark?'light':'dark');document.getElementById('btnTheme').setAttribute('aria-pressed',String(!dark));});
 document.getElementById('btnSave').addEventListener('click',saveHtml);
 on('headActions','click','button[data-go]',goFrom);
@@ -2400,6 +2402,6 @@ applyHash();
 render();
 })();
 </script>
-<!-- 공개용 게시본 v2.4 (2026-12-28) -->
+<!-- 공개용 게시본 v2.5 (2027-01-02) -->
 </body>
 </html>
